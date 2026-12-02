@@ -5,7 +5,7 @@ Thank you for your interest in VICORE. The project is at the pre-launch, concept
 
 ## Who we are looking for
 
-- **Civil and structural engineers**, especially in structural pathology, seismic assessment and repair: review the [triage decision matrix](docs/triage-decision-matrix.md), the thresholds and the recommended actions.
+- **Civil and structural engineers**, especially in structural pathology, seismic assessment and repair: review the [triage decision matrix](triage-decision-matrix.md), the thresholds and the recommended actions.
 - **Master builders (*maestros de obra*) and local construction workers**: tell us how houses are really built in your area, which damage you see most often and which repair practices work or fail.
 - **Researchers** in materials, structural health monitoring or community resilience: point out gaps, methods and real references.
 - **Lightweight AI and mobile developers**: give feedback on the planned offline architecture (quantized models, TensorFlow Lite / ONNX, OpenCV calibration) and on low-end device constraints.
