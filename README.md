@@ -16,9 +16,9 @@
 
 Self-built and informal housing has carried a disproportionate share of human and material losses in recent earthquakes, and studies in Latin America and the Caribbean report recurring structural deficiencies in this stock, such as poor confinement, irregular geometry and insufficient lateral stiffness (Medrano-Sánchez & Fabian, 2025). Unreinforced masonry is especially vulnerable: in a comparison of representative buildings, confined masonry obtained rapid-visual-screening basic scores on average 45 % higher than equivalent unreinforced masonry buildings (Yekrangnia, 2023).
 
-Visual inspection is the established first step in condition assessment of concrete structures (ACI Committee 228, 2023; Koch et al., 2015), and computer vision has been widely studied as a way to automate parts of it (Spencer et al., 2019). In Colombia, only two of every five new homes go through the formal market; the rest are built with no legal procedure or formal design (Hausler Strand & Caballero, 2015), usually by *maestros de obra*, builders skilled by experience rather than formal engineering training †. VICORE proposes † to bring a first, conservative level of structural triage to these builders, the families who hire them and community leaders using a low- or mid-range smartphone that works **without internet access**. The tool combines lightweight computer vision, a physical calibration card for millimetre measurements, and a deterministic, auditable rule engine. Its output is a risk level and a neutral technical recommendation: preventive maintenance, professional evaluation and strengthening, or immediate evacuation.
+Visual inspection is the established first step in condition assessment of concrete structures (ACI Committee 228, 2023; Koch et al., 2015), and computer vision has been widely studied as a way to automate parts of it (Spencer et al., 2019). In Colombia, only two of every five new homes go through the formal market; the rest are built with no legal procedure or formal design (Hausler Strand & Caballero, 2015), usually by *maestros de obra*, builders skilled by experience rather than formal engineering training †. VICORE proposes † to bring a first, conservative level of structural triage to these builders, the families who hire them and community leaders using a low- or mid-range smartphone that works **without internet access**. The tool combines lightweight computer vision, a physical calibration card for millimetre measurements, and a deterministic, auditable rule engine. Its output is a probable cause, a risk level and the next step: a repair the family can safely make, a job for a maestro de obra, an engineer's assessment, or leaving the house while an engineer decides between strengthening and demolition †.
 
-VICORE does **not** replace a licensed structural engineer. It is designed to tell people when they need one, and how urgently †.
+VICORE does **not** replace a licensed structural engineer. It is designed to tell people what they can fix themselves, when they need a maestro de obra, when they need an engineer, and how urgently †.
 
 ## Architecture
 
@@ -79,7 +79,7 @@ The figures above are **targets**, not results.
 ## Ethics, safety and data sovereignty
 
 1. **Safety first, conservative by design †.** When inputs are uncertain, conflicting or of low image quality, the engine assigns the higher risk level. Reducing critical false negatives (real danger reported as safe) is the main performance goal.
-2. **Three-level output.** The Green / Yellow / Red scale mirrors the three postings used in post-earthquake safety evaluation (INSPECTED, RESTRICTED USE, UNSAFE) in the ATC-20 procedures (Applied Technology Council, 2005). VICORE results are not official postings †.
+2. **Three risk levels, four ways to act.** The Green / Yellow / Red scale mirrors the three postings used in post-earthquake safety evaluation (INSPECTED, RESTRICTED USE, UNSAFE) in the ATC-20 procedures (Applied Technology Council, 2005). Each level says who acts: Green, the family or a maestro de obra; Yellow, a structural engineer; Red, leave the house while an engineer decides between strengthening and demolition †. VICORE results are not official postings, and VICORE never recommends demolition by itself †.
 3. **Not a substitute for professional judgement.** Assessment before rehabilitation requires a professional evaluation (ACI Committee 364, 2019). A Red result always directs the user to evacuation and to civil protection or a licensed structural engineer †.
 4. **Offline and sovereign †.** Inference runs entirely on the device. No account, cloud server or internet connection is needed to obtain a result.
 5. **Opt-in, anonymized data †.** Images and records are shared only with explicit consent and only when the device is back online. Location metadata (EXIF/GPS) is removed, and faces, house numbers and other identifying details are blurred or excluded before upload.
@@ -113,37 +113,37 @@ The card uses the ID-1 format of ISO/IEC 7810, 85.60 mm × 53.98 mm (ISO/IEC, 20
 
 **Standards and guidance documents**
 
-- ACI Committee 222. (2019). *Guide to Protection of Reinforcing Steel in Concrete against Corrosion* (ACI 222R-19). American Concrete Institute.
-- ACI Committee 224. (2001). *Control of Cracking in Concrete Structures* (ACI 224R-01). American Concrete Institute.
-- ACI Committee 224. (2007). *Causes, Evaluation, and Repair of Cracks in Concrete Structures* (ACI 224.1R-07). American Concrete Institute.
-- ACI Committee 228. (2023). *Visual Condition Survey of Concrete—Guide* (ACI PRC-228.4-23; supersedes ACI 201.1R-08). American Concrete Institute.
-- ACI Committee 364. (2019). *Guide for Assessment of Concrete Structures before Rehabilitation* (ACI 364.1R-19). American Concrete Institute.
-- AIS — Asociación Colombiana de Ingeniería Sísmica. (2010). *Reglamento Colombiano de Construcción Sismo Resistente NSR-10, Título E: Casas de uno y dos pisos*. Ministerio de Ambiente, Vivienda y Desarrollo Territorial, Colombia.
-- Applied Technology Council. (1998). *Evaluation of Earthquake Damaged Concrete and Masonry Wall Buildings: Basic Procedures Manual* (FEMA 306). Federal Emergency Management Agency.
-- Applied Technology Council. (2005). *Field Manual: Postearthquake Safety Evaluation of Buildings* (ATC-20-1, 2nd ed.). Applied Technology Council.
-- Driscoll, R. (1995). *Assessment of Damage in Low-Rise Buildings, with Particular Reference to Progressive Foundation Movement* (BRE Digest 251, rev. ed.). Building Research Establishment.
-- FEMA. (2015). *Rapid Visual Screening of Buildings for Potential Seismic Hazards: A Handbook* (FEMA P-154, 3rd ed.). Federal Emergency Management Agency.
+- ACI Committee 222. (2019). *Guide to Protection of Reinforcing Steel in Concrete against Corrosion* (ACI 222R-19). American Concrete Institute. https://www.concrete.org/publications/internationalconcreteabstractsportal/m/details/id/51716841
+- ACI Committee 224. (2001). *Control of Cracking in Concrete Structures* (ACI 224R-01). American Concrete Institute. https://www.concrete.org/publications/internationalconcreteabstractsportal/m/details/id/10632
+- ACI Committee 224. (2007). *Causes, Evaluation, and Repair of Cracks in Concrete Structures* (ACI 224.1R-07). American Concrete Institute. https://www.concrete.org/publications/internationalconcreteabstractsportal/m/details/id/18555
+- ACI Committee 228. (2023). *Visual Condition Survey of Concrete—Guide* (ACI PRC-228.4-23; supersedes ACI 201.1R-08). American Concrete Institute. https://www.concrete.org/Portals/0/Files/PDF/Previews/228.4-23_preview.pdf
+- ACI Committee 364. (2019). *Guide for Assessment of Concrete Structures before Rehabilitation* (ACI 364.1R-19). American Concrete Institute. https://www.concrete.org/publications/internationalconcreteabstractsportal/m/details/id/51716822
+- AIS — Asociación Colombiana de Ingeniería Sísmica. (2010). *Reglamento Colombiano de Construcción Sismo Resistente NSR-10, Título E: Casas de uno y dos pisos*. Ministerio de Ambiente, Vivienda y Desarrollo Territorial, Colombia. https://www.idrd.gov.co/sites/default/files/documentos/Construcciones/5titulo-e-nsr-100.pdf
+- Applied Technology Council. (1998). *Evaluation of Earthquake Damaged Concrete and Masonry Wall Buildings: Basic Procedures Manual* (FEMA 306). Federal Emergency Management Agency. https://www.atcouncil.org/files/FEMA306.pdf
+- Applied Technology Council. (2005). *Field Manual: Postearthquake Safety Evaluation of Buildings* (ATC-20-1, 2nd ed.). Applied Technology Council. https://store.atcouncil.org/products/field-manual-postearthquake-safety-evaluation-of-buildings-2nd-edition
+- Driscoll, R. (1995). *Assessment of Damage in Low-Rise Buildings, with Particular Reference to Progressive Foundation Movement* (BRE Digest 251, rev. ed.). Building Research Establishment. https://bregroup.com/store/bookshop/assessment-of-damage-in-low-rise-buildings-progressive-foundation-movement-revised-1995-dg-251
+- FEMA. (2015). *Rapid Visual Screening of Buildings for Potential Seismic Hazards: A Handbook* (FEMA P-154, 3rd ed.). Federal Emergency Management Agency. https://www.fema.gov/media-library/assets/documents/15212
 - CEN. (2005). *EN 1504-3: Products and systems for the protection and repair of concrete structures — Part 3: Structural and non-structural repair*. European Committee for Standardization.
 - ISO/IEC. (2019). *Identification cards — Physical characteristics* (ISO/IEC 7810:2019). International Organization for Standardization.
 
 **Scientific literature**
 
 - Archbold, J., Carrillo, J., Orjuela Mejia, J., & Piedrahita, J. (2025). Seismic fragility assessment of confined masonry houses in Colombia. *Earthquake Spectra*. https://doi.org/10.1177/87552930251378782
-- Cha, Y.-J., Choi, W., & Büyüköztürk, O. (2017). Deep learning-based crack damage detection using convolutional neural networks. *Computer-Aided Civil and Infrastructure Engineering*, 32(5), 361–378.
-- Delgado, J. M. P. Q., Guimarães, A. S., de Freitas, V. P., Antepara, I., Kočí, V., & Černý, R. (2016). Salt damage and rising damp treatment in building structures. *Advances in Materials Science and Engineering*, 2016, 1280894.
-- Garrido-Jurado, S., Muñoz-Salinas, R., Madrid-Cuevas, F. J., & Marín-Jiménez, M. J. (2014). Automatic generation and detection of highly reliable fiducial markers under occlusion. *Pattern Recognition*, 47(6), 2280–2292.
-- Hartley, R., & Zisserman, A. (2004). *Multiple View Geometry in Computer Vision* (2nd ed.). Cambridge University Press.
-- Hausler Strand, E., & Caballero, J. (2015, October). How Colombia is preparing for its next earthquake. *World Economic Forum*.
-- Howard, A. G., Zhu, M., Chen, B., Kalenichenko, D., Wang, W., Weyand, T., Andreetto, M., & Adam, H. (2017). MobileNets: Efficient convolutional neural networks for mobile vision applications. *arXiv:1704.04861*.
-- Jacob, B., Kligys, S., Chen, B., Zhu, M., Tang, M., Howard, A., Adam, H., & Kalenichenko, D. (2018). Quantization and training of neural networks for efficient integer-arithmetic-only inference. In *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)* (pp. 2704–2713).
+- Cha, Y.-J., Choi, W., & Büyüköztürk, O. (2017). Deep learning-based crack damage detection using convolutional neural networks. *Computer-Aided Civil and Infrastructure Engineering*, 32(5), 361–378. https://doi.org/10.1111/mice.12263
+- Delgado, J. M. P. Q., Guimarães, A. S., de Freitas, V. P., Antepara, I., Kočí, V., & Černý, R. (2016). Salt damage and rising damp treatment in building structures. *Advances in Materials Science and Engineering*, 2016, 1280894. https://doi.org/10.1155/2016/1280894
+- Garrido-Jurado, S., Muñoz-Salinas, R., Madrid-Cuevas, F. J., & Marín-Jiménez, M. J. (2014). Automatic generation and detection of highly reliable fiducial markers under occlusion. *Pattern Recognition*, 47(6), 2280–2292. https://doi.org/10.1016/j.patcog.2014.01.005
+- Hartley, R., & Zisserman, A. (2004). *Multiple View Geometry in Computer Vision* (2nd ed.). Cambridge University Press. https://www.cambridge.org/core/books/multiple-view-geometry-in-computer-vision/0B6F289C78B2B23F596CAA76D3D43F7A
+- Hausler Strand, E., & Caballero, J. (2015, October). How Colombia is preparing for its next earthquake. *World Economic Forum*. https://www.weforum.org/stories/2015/10/how-colombia-is-preparing-for-its-next-earthquake/
+- Howard, A. G., Zhu, M., Chen, B., Kalenichenko, D., Wang, W., Weyand, T., Andreetto, M., & Adam, H. (2017). MobileNets: Efficient convolutional neural networks for mobile vision applications. *arXiv:1704.04861*. https://arxiv.org/abs/1704.04861
+- Jacob, B., Kligys, S., Chen, B., Zhu, M., Tang, M., Howard, A., Adam, H., & Kalenichenko, D. (2018). Quantization and training of neural networks for efficient integer-arithmetic-only inference. In *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)* (pp. 2704–2713). https://doi.org/10.1109/CVPR.2018.00286
 - Jocher, G., Qiu, J., & Chaurasia, A. (2023). *Ultralytics YOLO* (Version 8.0.0) [Computer software]. AGPL-3.0. https://github.com/ultralytics/ultralytics
-- Koch, C., Georgieva, K., Kasireddy, V., Akinci, B., & Fieguth, P. (2015). A review on computer vision based defect detection and condition assessment of concrete and asphalt civil infrastructure. *Advanced Engineering Informatics*, 29(2), 196–210.
-- Koizumi, K., Murata, Y., Sakurai, A., Okada, Y., & Wakahara, T. (2026). Evaluation of training data selection strategies for automated concrete surface crack detection. *Artificial Intelligence and Data Science*, 7(2), 246–253.
-- Medrano-Sánchez, E. J., & Fabian, M. C. (2025). Challenges and solutions in reinforcing self-built homes: experiences from Villa Maria del Triunfo, Lima, Peru. *Frontiers in Built Environment*, 11, 1711028.
-- Ronneberger, O., Fischer, P., & Brox, T. (2015). U-Net: Convolutional networks for biomedical image segmentation. In *Medical Image Computing and Computer-Assisted Intervention – MICCAI 2015* (LNCS 9351, pp. 234–241). Springer.
-- Spencer, B. F., Jr., Hoskere, V., & Narazaki, Y. (2019). Advances in computer vision-based civil infrastructure inspection and monitoring. *Engineering*, 5(2), 199–222.
-- Thompson, D. J., Kouroussis, G., & Ntotsios, E. (2019). Modelling, simulation and evaluation of ground vibration caused by rail vehicles. *Vehicle System Dynamics*, 57(7), 936–983.
-- Yekrangnia, M. (2023). Seismic vulnerability assessment of masonry residential buildings in the older parts of Tehran through fragility curves and basic RVS scores. *Buildings*, 13(2), 302.
+- Koch, C., Georgieva, K., Kasireddy, V., Akinci, B., & Fieguth, P. (2015). A review on computer vision based defect detection and condition assessment of concrete and asphalt civil infrastructure. *Advanced Engineering Informatics*, 29(2), 196–210. https://doi.org/10.1016/j.aei.2015.01.008
+- Koizumi, K., Murata, Y., Sakurai, A., Okada, Y., & Wakahara, T. (2026). Evaluation of training data selection strategies for automated concrete surface crack detection. *Artificial Intelligence and Data Science*, 7(2), 246–253. https://www.jstage.jst.go.jp/article/jsceiii/7/2/7_246/_article/-char/en
+- Medrano-Sánchez, E. J., & Fabian, M. C. (2025). Challenges and solutions in reinforcing self-built homes: experiences from Villa Maria del Triunfo, Lima, Peru. *Frontiers in Built Environment*, 11, 1711028. https://doi.org/10.3389/fbuil.2025.1711028
+- Ronneberger, O., Fischer, P., & Brox, T. (2015). U-Net: Convolutional networks for biomedical image segmentation. In *Medical Image Computing and Computer-Assisted Intervention – MICCAI 2015* (LNCS 9351, pp. 234–241). Springer. https://doi.org/10.1007/978-3-319-24574-4_28
+- Spencer, B. F., Jr., Hoskere, V., & Narazaki, Y. (2019). Advances in computer vision-based civil infrastructure inspection and monitoring. *Engineering*, 5(2), 199–222. https://doi.org/10.1016/j.eng.2018.11.030
+- Thompson, D. J., Kouroussis, G., & Ntotsios, E. (2019). Modelling, simulation and evaluation of ground vibration caused by rail vehicles. *Vehicle System Dynamics*, 57(7), 936–983. https://doi.org/10.1080/00423114.2019.1602274
+- Yekrangnia, M. (2023). Seismic vulnerability assessment of masonry residential buildings in the older parts of Tehran through fragility curves and basic RVS scores. *Buildings*, 13(2), 302. https://doi.org/10.3390/buildings13020302
 
 ## Author
 
