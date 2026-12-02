@@ -102,7 +102,17 @@ flowchart TD
 
 **Damage types**: cracking (width, orientation, location), corrosion of reinforcing steel, spalling and delamination of cover, dampness and salt efflorescence. These are standard visual features in concrete condition surveys (ACI Committee 228, 2023).
 
-**Environmental context collected by the questionnaire** †: seismic zone, coastal salinity, hillside location, traffic vibration. Exposure matters because tolerable crack widths in reinforced concrete depend on it, from 0.41 mm in dry air down to 0.15 mm under seawater spray (ACI Committee 224, 2001, Table 4.1).
+**Three hazard families** †. The same visible signs can come from different causes, so one vision model serves all three; the questionnaire and the rules tell them apart:
+
+1. **Seismic damage and settlement** (Applied Technology Council, 1998; Driscoll, 1995).
+2. **Reinforcement corrosion**, from chlorides in coastal areas or from carbonation inland (ACI Committee 222, 2019).
+3. **Moisture and soluble salts in masonry**, including rising damp and efflorescence (Delgado et al., 2016).
+
+**Environmental context collected by the questionnaire** †: seismic zone, coastal salinity, humidity, hillside location, nearby railway or heavy traffic. Exposure matters because tolerable crack widths in reinforced concrete depend on it, from 0.41 mm in dry air down to 0.15 mm under seawater spray (ACI Committee 224, 2001, Table 4.1). Railway vibration is recorded as context but not diagnosed as a cause, since it is generally far too low to cause structural or cosmetic damage to buildings (Thompson et al., 2019).
+
+**Transferability.** The model will be trained on Colombian cases. Crack detectors lose accuracy on structures unlike those they were trained on (Koizumi et al., 2026), so use elsewhere requires fine-tuning with a small local sample †. The calibration card transfers unchanged, and the rules transfer to countries with similar practice: confined masonry is widely used in emerging economies, and Colombian findings on it can extend to Latin American countries with similar construction practices (Archbold et al., 2025).
+
+**Field workflow and sampling.** Visual survey → blind expert diagnosis → comparison with the decision matrix → applied repair in selected cases. Sample sizes and stratification are in [`docs/field-sampling-plan.md`](docs/field-sampling-plan.md).
 
 ## Fellowship timeline (12 months, proposed) †
 
@@ -123,7 +133,7 @@ The figures above are **targets**, not results.
 4. **Offline and sovereign †.** Inference runs entirely on the device. No account, cloud server or internet connection is needed to obtain a result.
 5. **Opt-in, anonymized data †.** Images and records are shared only with explicit consent and only when the device is back online. Location metadata (EXIF/GPS) is removed, and faces, house numbers and other identifying details are blurred or excluded before upload.
 6. **Community-owned open data †.** Shared data will be published under CC BY 4.0, with governance rules co-designed with participating communities.
-7. **Commercial neutrality †.** VICORE is non-profit. Recommendations use generic technical specifications and never name commercial brands or companies.
+7. **Commercial neutrality †.** VICORE is non-profit. Recommendations never name brands or companies; materials are specified by performance class, for example repair mortar classes R1–R4 of EN 1504-3 (CEN, 2005).
 
 ## Repository contents
 
@@ -133,7 +143,8 @@ VICORE-structural-triage/
 ├── README.md
 ├── CONTRIBUTING.md
 ├── docs/
-│   └── triage-decision-matrix.md
+│   ├── triage-decision-matrix.md
+│   └── field-sampling-plan.md
 └── assets/
     └── vicore-scale-card.svg
 ```
@@ -151,6 +162,7 @@ The card uses the ID-1 format of ISO/IEC 7810, 85.60 mm × 53.98 mm (ISO/IEC, 20
 
 **Standards and guidance documents**
 
+- ACI Committee 222. (2019). *Guide to Protection of Reinforcing Steel in Concrete against Corrosion* (ACI 222R-19). American Concrete Institute.
 - ACI Committee 224. (2001). *Control of Cracking in Concrete Structures* (ACI 224R-01). American Concrete Institute.
 - ACI Committee 224. (2007). *Causes, Evaluation, and Repair of Cracks in Concrete Structures* (ACI 224.1R-07). American Concrete Institute.
 - ACI Committee 228. (2023). *Visual Condition Survey of Concrete—Guide* (ACI PRC-228.4-23; supersedes ACI 201.1R-08). American Concrete Institute.
@@ -160,20 +172,25 @@ The card uses the ID-1 format of ISO/IEC 7810, 85.60 mm × 53.98 mm (ISO/IEC, 20
 - Applied Technology Council. (2005). *Field Manual: Postearthquake Safety Evaluation of Buildings* (ATC-20-1, 2nd ed.). Applied Technology Council.
 - Driscoll, R. (1995). *Assessment of Damage in Low-Rise Buildings, with Particular Reference to Progressive Foundation Movement* (BRE Digest 251, rev. ed.). Building Research Establishment.
 - FEMA. (2015). *Rapid Visual Screening of Buildings for Potential Seismic Hazards: A Handbook* (FEMA P-154, 3rd ed.). Federal Emergency Management Agency.
+- CEN. (2005). *EN 1504-3: Products and systems for the protection and repair of concrete structures — Part 3: Structural and non-structural repair*. European Committee for Standardization.
 - ISO/IEC. (2019). *Identification cards — Physical characteristics* (ISO/IEC 7810:2019). International Organization for Standardization.
 
 **Scientific literature**
 
+- Archbold, J., Carrillo, J., Orjuela Mejia, J., & Piedrahita, J. (2025). Seismic fragility assessment of confined masonry houses in Colombia. *Earthquake Spectra*. https://doi.org/10.1177/87552930251378782
 - Cha, Y.-J., Choi, W., & Büyüköztürk, O. (2017). Deep learning-based crack damage detection using convolutional neural networks. *Computer-Aided Civil and Infrastructure Engineering*, 32(5), 361–378.
+- Delgado, J. M. P. Q., Guimarães, A. S., de Freitas, V. P., Antepara, I., Kočí, V., & Černý, R. (2016). Salt damage and rising damp treatment in building structures. *Advances in Materials Science and Engineering*, 2016, 1280894.
 - Garrido-Jurado, S., Muñoz-Salinas, R., Madrid-Cuevas, F. J., & Marín-Jiménez, M. J. (2014). Automatic generation and detection of highly reliable fiducial markers under occlusion. *Pattern Recognition*, 47(6), 2280–2292.
 - Hartley, R., & Zisserman, A. (2004). *Multiple View Geometry in Computer Vision* (2nd ed.). Cambridge University Press.
 - Howard, A. G., Zhu, M., Chen, B., Kalenichenko, D., Wang, W., Weyand, T., Andreetto, M., & Adam, H. (2017). MobileNets: Efficient convolutional neural networks for mobile vision applications. *arXiv:1704.04861*.
 - Jacob, B., Kligys, S., Chen, B., Zhu, M., Tang, M., Howard, A., Adam, H., & Kalenichenko, D. (2018). Quantization and training of neural networks for efficient integer-arithmetic-only inference. In *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)* (pp. 2704–2713).
 - Jocher, G., Qiu, J., & Chaurasia, A. (2023). *Ultralytics YOLO* (Version 8.0.0) [Computer software]. AGPL-3.0. https://github.com/ultralytics/ultralytics
 - Koch, C., Georgieva, K., Kasireddy, V., Akinci, B., & Fieguth, P. (2015). A review on computer vision based defect detection and condition assessment of concrete and asphalt civil infrastructure. *Advanced Engineering Informatics*, 29(2), 196–210.
+- Koizumi, K., Murata, Y., Sakurai, A., Okada, Y., & Wakahara, T. (2026). Evaluation of training data selection strategies for automated concrete surface crack detection. *Artificial Intelligence and Data Science*, 7(2), 246–253.
 - Medrano-Sánchez, E. J., & Fabian, M. C. (2025). Challenges and solutions in reinforcing self-built homes: experiences from Villa Maria del Triunfo, Lima, Peru. *Frontiers in Built Environment*, 11, 1711028.
 - Ronneberger, O., Fischer, P., & Brox, T. (2015). U-Net: Convolutional networks for biomedical image segmentation. In *Medical Image Computing and Computer-Assisted Intervention – MICCAI 2015* (LNCS 9351, pp. 234–241). Springer.
 - Spencer, B. F., Jr., Hoskere, V., & Narazaki, Y. (2019). Advances in computer vision-based civil infrastructure inspection and monitoring. *Engineering*, 5(2), 199–222.
+- Thompson, D. J., Kouroussis, G., & Ntotsios, E. (2019). Modelling, simulation and evaluation of ground vibration caused by rail vehicles. *Vehicle System Dynamics*, 57(7), 936–983.
 - Yekrangnia, M. (2023). Seismic vulnerability assessment of masonry residential buildings in the older parts of Tehran through fragility curves and basic RVS scores. *Buildings*, 13(2), 302.
 
 ## Author
@@ -256,7 +273,8 @@ These rules override every row of the matrix. All are the author's proposal † 
 2. **Conservative default †.** If image quality is low, the card is not detected, or answers conflict, the engine assigns the higher possible level.
 3. **Progression raises the level †.** A new or growing crack raises the level by one step.
 4. **Corrosion is judged on its own signs.** Surface crack width at service loads is not clearly correlated with reinforcement corrosion (ACI 318-08 Commentary R10.6.4, as cited in ASCC, 2011). Rust staining, cracking along bars and exposed bars are therefore evaluated directly, not inferred from width †.
-5. **Coastal exposure tightens the Green limit.** For reinforced concrete under seawater spray, the guide value of reasonable crack width is 0.15 mm, against 0.30 mm for humid air or soil and 0.41 mm for dry air (ACI Committee 224, 2001, Table 4.1). VICORE therefore lowers the Green upper limit for RC from 0.2 mm to 0.15 mm in coastal exposure, and treats any coastal case with corrosion signs as at least Yellow †.
+5. **Railway or traffic vibration is context, not a diagnosis.** Railway-induced ground vibration is generally far too low to cause structural or cosmetic damage to buildings (Thompson et al., 2019); cracks near tracks are diagnosed by their actual cause †.
+6. **Coastal exposure tightens the Green limit.** For reinforced concrete under seawater spray, the guide value of reasonable crack width is 0.15 mm, against 0.30 mm for humid air or soil and 0.41 mm for dry air (ACI Committee 224, 2001, Table 4.1). VICORE therefore lowers the Green upper limit for RC from 0.2 mm to 0.15 mm in coastal exposure, and treats any coastal case with corrosion signs as at least Yellow †.
 
 ## 4. Crack width bands
 
@@ -287,7 +305,11 @@ The levels and thresholds in this table are the author's proposal †. Repair me
 | Confined masonry wall | > 3.0, or any width with the listed symptoms | X-shaped cracking, cracks entering tie-columns, displaced units | 🔴 Red | Evacuate; temporary shoring; structural evaluation | † |
 | Unreinforced masonry wall | < 1.0 | Fine vertical or stair-step cracks; wall plumb | 🟡 Yellow | Professional evaluation even for minor cracking, given the higher seismic vulnerability of URM | Yekrangnia (2023) |
 | Unreinforced masonry wall | ≥ 1.0 | Cracks at corners or wall intersections, separation between walls, out-of-plane bulging | 🔴 Red | Evacuate; temporary bracing by qualified personnel; strengthening design | † |
+| RC element (inland) | Any | Rust staining or cracking along bars with no coastal exposure (possible carbonation-induced corrosion) | 🟡 Yellow | Professional evaluation of cover depth and corrosion extent; repair as for coastal corrosion | ACI Committee 222 (2019); ACI Committee 546 (2023) |
+| Masonry wall | Any | Damp band and efflorescence at wall base, crumbling units or mortar (possible rising damp with salts) | 🟢 Green if surface only; 🟡 Yellow if units or mortar are losing section | Identify water source; improve drainage; professional evaluation if material loss | Delgado et al. (2016) |
 | Any element | No crack | Dampness or salt efflorescence only | 🟢 Green (🟡 Yellow if coastal with rust stains) | Identify and stop the moisture source; improve drainage and ventilation | ACI Committee 228 (2023) |
+
+Materials are specified by performance class, never by product: for example, cement-based repair mortar class R3 or R4 per EN 1504-3, whose classes set minimum compressive strength (R3 ≥ 25 MPa, R4 ≥ 45 MPa) and adhesive bond (CEN, 2005) †.
 
 Crack repair techniques that the engineer may consider include routing and sealing, stitching, additional reinforcement, drilling and plugging, gravity filling, grouting and drypacking (ACI Committee 224, 2007). VICORE does not prescribe them; it only points to professional evaluation †.
 
@@ -320,6 +342,7 @@ flowchart TD
 ## 7. References
 
 - ACI — American Concrete Institute. (n.d.). *Technical questions: crack widths in reinforced concrete* (FAQ 906). Retrieved December 2026 from https://www.concrete.org/tools/frequentlyaskedquestions.aspx?faqid=906
+- ACI Committee 222. (2019). *Guide to Protection of Reinforcing Steel in Concrete against Corrosion* (ACI 222R-19). American Concrete Institute.
 - ACI Committee 224. (2001). *Control of Cracking in Concrete Structures* (ACI 224R-01). American Concrete Institute.
 - ACI Committee 224. (2007). *Causes, Evaluation, and Repair of Cracks in Concrete Structures* (ACI 224.1R-07). American Concrete Institute.
 - ACI Committee 228. (2023). *Visual Condition Survey of Concrete—Guide* (ACI PRC-228.4-23). American Concrete Institute.
@@ -328,7 +351,10 @@ flowchart TD
 - Applied Technology Council. (1998). *Evaluation of Earthquake Damaged Concrete and Masonry Wall Buildings: Basic Procedures Manual* (FEMA 306). Federal Emergency Management Agency.
 - Applied Technology Council. (2005). *Field Manual: Postearthquake Safety Evaluation of Buildings* (ATC-20-1, 2nd ed.). Applied Technology Council.
 - ASCC — American Society of Concrete Contractors. (2011). *Cracks in Structural Concrete* (Position Statement #33).
+- CEN. (2005). *EN 1504-3: Products and systems for the protection and repair of concrete structures — Part 3: Structural and non-structural repair*. European Committee for Standardization.
+- Delgado, J. M. P. Q., Guimarães, A. S., de Freitas, V. P., Antepara, I., Kočí, V., & Černý, R. (2016). Salt damage and rising damp treatment in building structures. *Advances in Materials Science and Engineering*, 2016, 1280894.
 - Driscoll, R. (1995). *Assessment of Damage in Low-Rise Buildings, with Particular Reference to Progressive Foundation Movement* (BRE Digest 251, rev. ed.). Building Research Establishment.
+- Thompson, D. J., Kouroussis, G., & Ntotsios, E. (2019). Modelling, simulation and evaluation of ground vibration caused by rail vehicles. *Vehicle System Dynamics*, 57(7), 936–983.
 - Tipacti, D., & Rivas, G. Y. (2025). Seismic vulnerability analysis using qualitative and quantitative methods and structural strengthening proposal for self-built dwellings in Latin American informal settlements. In *Proceedings of the International Conference on Civil, Structural and Transportation Engineering (ICCSTE 2025)*, Paper 324. Avestia Publishing.
 - Yekrangnia, M. (2023). Seismic vulnerability assessment of masonry residential buildings in the older parts of Tehran through fragility curves and basic RVS scores. *Buildings*, 13(2), 302.
 
@@ -340,6 +366,83 @@ flowchart TD
 4. Which questionnaire items most reduce critical false negatives?
 
 Please send comments through a GitHub issue. See [CONTRIBUTING.md](../CONTRIBUTING.md).
+VICORE_EOF
+
+cat > 'docs/field-sampling-plan.md' <<'VICORE_EOF'
+# VICORE Field Workflow and Sampling Plan — v0.1 (draft)
+
+> **Citation convention:** author–date citations refer to Section 6. Items marked **†** are the author's own proposal.
+
+## 1. Field workflow
+
+Each case follows four steps †. They mirror the assessment sequence described in ACI 364.1R-19 (preliminary assessment, field observation and condition survey, evaluation and final report), adapted to rapid triage (ACI Committee 364, 2019).
+
+| Step | What happens | Output |
+|---|---|---|
+| 1. Visual survey (field) | Photos with the scale card, location of the element, questionnaire on material, exposure and progression | Calibrated images + field record |
+| 2. Evaluation and diagnosis (office) | A structural pathology expert diagnoses the case **without seeing the software's result** † | Expert label (cause, risk level) |
+| 3. Conclusion | The decision matrix gives cause, risk level and a neutral repair specification; it is compared with the expert label | Agreement / disagreement record |
+| 4. Applied alternative (selected cases) | 3–5 controlled repairs or strengthening works, designed and supervised by a licensed engineer, with the owner's informed consent † | Before/after documentation |
+
+The expert diagnosis in step 2 serves twice: as a training label and as the reference for validation. Blind diagnosis prevents the software from biasing the expert †.
+
+## 2. Hazard families to sample
+
+| Family | Typical visible signs | Basis |
+|---|---|---|
+| A. Seismic damage and settlement | Diagonal, X-shaped and stair-step cracks; displaced units | FEMA 306 (Applied Technology Council, 1998); BRE Digest 251 (Driscoll, 1995) |
+| B. Reinforcement corrosion: chlorides (coastal) and carbonation | Rust staining, cracking along bars, spalling, exposed bars | ACI 222R-19 (ACI Committee 222, 2019) |
+| C. Moisture and soluble salts in masonry | Efflorescence, damp patches, crumbling units and mortar at wall base | Delgado et al. (2016) |
+
+**Railway or traffic vibration is not sampled as a cause family.** Reviews of railway ground vibration find it is generally far too low to cause structural or cosmetic damage to buildings (Thompson et al., 2019). It stays as a context question in the questionnaire, so that cracks near tracks are diagnosed by their actual cause †.
+
+## 3. Sampling design
+
+**Sampling unit: the structural element in a house, not the photo.** Several photos of the same element are correlated. Training, validation and test sets are split **by house**, never by photo, so that no house appears in more than one set †. Testing on unseen structures is the relevant check: crack detectors lose performance on structures not seen in training (Koizumi et al., 2026).
+
+**Stratification** (Cochran, 1977): strata are hazard family (A, B, C) × typology (confined masonry, unreinforced masonry, reinforced concrete). Each family is sampled in **at least three localities** to capture variation in materials, light and workmanship †.
+
+### 3.1 Validation sample (how many cases to judge the software)
+
+The key safety metric is sensitivity for Red cases (the share of truly dangerous cases the software flags as Red). Following Buderer (1996), the number of positive cases needed is
+
+n = z² · Se · (1 − Se) / d²
+
+where Se is the expected sensitivity, d the desired precision and z = 1.96 for 95 % confidence. Assumed values below are the author's planning choices †.
+
+| Target | Precision d | Cases needed |
+|---|---|---|
+| Sensitivity for Red = 0.95 | ± 0.05 | 73 Red cases |
+| Specificity = 0.85 | ± 0.05 | 196 non-Red cases |
+| Same targets | ± 0.07 | 38 Red / 100 non-Red |
+
+The total depends on the share of Red cases among inspected elements (prevalence). At 30 % prevalence, ±0.05 precision needs about **280 cases**; at 20 %, about **365** †. The Q1 target of 300+ pathology records is consistent with this range; field sampling will deliberately include damaged areas so that Red cases are not too rare †.
+
+### 3.2 Training data (how many images to teach the model)
+
+There is no closed formula for training-set size. The plan uses a **learning curve**: train on growing subsets (e.g. 500, 1,000, 2,000, 3,000 images), fit performance against size, and stop adding data when the gain flattens. Learning curves of CNN classifiers typically follow an inverse power law, which allows the needed size to be predicted from small subsets (Cho et al., 2015). The 3,000-image target is a starting estimate to be checked against this curve †.
+
+## 4. Repair specifications without brands
+
+Repairs are specified by **performance class**, never by product. For concrete repair mortars, EN 1504-3 defines compressive strength classes R1 to R4 (R4 ≥ 45 MPa, R3 ≥ 25 MPa, R2 ≥ 15 MPa, R1 ≥ 10 MPa) together with adhesive bond requirements, and points to standard test methods such as EN 12190 for compressive strength (CEN, 2005). A VICORE specification therefore reads, for example: "cement-based repair mortar, class R3 or R4 per EN 1504-3, chloride content and bond as required for structural repair" †. Which class applies is decided by the supervising engineer.
+
+## 5. Ethics in the field †
+
+Written informed consent from owners; no faces, house numbers or GPS in shared data; a Red result in the field triggers an immediate referral to the local risk management office regardless of the study.
+
+## 6. References
+
+- ACI Committee 222. (2019). *Guide to Protection of Reinforcing Steel in Concrete against Corrosion* (ACI 222R-19). American Concrete Institute.
+- ACI Committee 364. (2019). *Guide for Assessment of Concrete Structures before Rehabilitation* (ACI 364.1R-19). American Concrete Institute.
+- Applied Technology Council. (1998). *Evaluation of Earthquake Damaged Concrete and Masonry Wall Buildings: Basic Procedures Manual* (FEMA 306). Federal Emergency Management Agency.
+- Buderer, N. M. F. (1996). Statistical methodology: I. Incorporating the prevalence of disease into the sample size calculation for sensitivity and specificity. *Academic Emergency Medicine*, 3(9), 895–900. https://doi.org/10.1111/j.1553-2712.1996.tb03538.x
+- CEN. (2005). *EN 1504-3: Products and systems for the protection and repair of concrete structures — Part 3: Structural and non-structural repair*. European Committee for Standardization.
+- Cho, J., Lee, K., Shin, E., Choy, G., & Do, S. (2015). How much data is needed to train a medical image deep learning system to achieve necessary high accuracy? *arXiv:1511.06348*.
+- Cochran, W. G. (1977). *Sampling Techniques* (3rd ed.). Wiley.
+- Delgado, J. M. P. Q., Guimarães, A. S., de Freitas, V. P., Antepara, I., Kočí, V., & Černý, R. (2016). Salt damage and rising damp treatment in building structures. *Advances in Materials Science and Engineering*, 2016, 1280894. https://doi.org/10.1155/2016/1280894
+- Driscoll, R. (1995). *Assessment of Damage in Low-Rise Buildings, with Particular Reference to Progressive Foundation Movement* (BRE Digest 251, rev. ed.). Building Research Establishment.
+- Koizumi, K., Murata, Y., Sakurai, A., Okada, Y., & Wakahara, T. (2026). Evaluation of training data selection strategies for automated concrete surface crack detection. *Artificial Intelligence and Data Science*, 7(2), 246–253.
+- Thompson, D. J., Kouroussis, G., & Ntotsios, E. (2019). Modelling, simulation and evaluation of ground vibration caused by rail vehicles. *Vehicle System Dynamics*, 57(7), 936–983. https://doi.org/10.1080/00423114.2019.1602274
 VICORE_EOF
 
 cat > 'assets/vicore-scale-card.svg' <<'VICORE_EOF'
@@ -478,15 +581,7 @@ git init -q -b main
 git config user.name  >/dev/null || git config user.name  "Pedro Juan Cavadia Ibañez"
 git config user.email >/dev/null || git config user.email "$(gh api user --jq '.id')+$(gh api user --jq '.login')@users.noreply.github.com"
 git add .
-git commit -q -F - <<'VICORE_MSG'
-Initial public release: VICORE architecture, triage matrix and scale card
-
-Pre-launch repository for VICORE (Visual Inspection and Community
-Retrofitting Toolkit): open architecture, initial deterministic triage
-decision matrix, printable calibration card (SVG), contributing guide
-and licenses (MIT for code, CC BY 4.0 for protocols, card and data).
-
-VICORE_MSG
+git commit -q -m 'Initial public release: VICORE architecture, triage matrix, field sampling plan and scale card'
 gh repo create "$REPO" --public --description "$DESC" --source . --remote origin --push
 echo
 echo "Done. Repository published:"

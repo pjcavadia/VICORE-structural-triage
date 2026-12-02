@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35721091/README.md)
 # VICORE — Visual Inspection and Community Retrofitting Toolkit
 
 **Offline, explainable structural triage for self-built housing and community infrastructure in the Global South.**
@@ -43,8 +42,8 @@ flowchart TD
 | Layer | Role | Planned technology and basis |
 |---|---|---|
 | 1. Visual detection | Detect and localize cracks (orientation and pattern), reinforcement corrosion, spalling, dampness and salt efflorescence | Convolutional neural networks have been shown to detect concrete cracks in realistic images (Cha et al., 2017). Candidate architectures: MobileNets, designed for mobile and embedded vision (Howard et al., 2017); U-Net, for pixel-level segmentation (Ronneberger et al., 2015); YOLOv8 (Jocher et al., 2023). Integer quantization allows on-device inference with accuracy close to floating point on typical mobile CPUs (Jacob et al., 2018). |
-| 2. Physical calibration | Correct perspective and convert pixels to millimetres | Fiducial square markers allow reliable detection and camera pose estimation (Garrido-Jurado et al., 2014); a plane-to-image homography maps the card plane to the photo (Hartley & Zisserman, 2004). Card: [`assets/vicore-scale-card.svg`](vicore-scale-card.svg). |
-| 3. Pathology engine | Combine measurements with a guided questionnaire to output cause, urgency and action | Crack causes, evaluation and repair follow ACI Committee 224 (2001, 2007). The rules are documented in [`docs/triage-decision-matrix.md`](triage-decision-matrix.md). Choosing deterministic rules over a learned classifier, so that every result is traceable, is a design decision †. |
+| 2. Physical calibration | Correct perspective and convert pixels to millimetres | Fiducial square markers allow reliable detection and camera pose estimation (Garrido-Jurado et al., 2014); a plane-to-image homography maps the card plane to the photo (Hartley & Zisserman, 2004). Card: [`assets/vicore-scale-card.svg`](assets/vicore-scale-card.svg). |
+| 3. Pathology engine | Combine measurements with a guided questionnaire to output cause, urgency and action | Crack causes, evaluation and repair follow ACI Committee 224 (2001, 2007). The rules are documented in [`docs/triage-decision-matrix.md`](docs/triage-decision-matrix.md). Choosing deterministic rules over a learned classifier, so that every result is traceable, is a design decision †. |
 
 > **Licensing note to resolve before any code release †:** YOLOv8 is distributed under the AGPL-3.0 license (Jocher et al., 2023), which differs from the MIT license planned for VICORE code. Using it would require either AGPL-compatible licensing of the affected components or choosing a detector under a permissive license.
 
@@ -54,7 +53,17 @@ flowchart TD
 
 **Damage types**: cracking (width, orientation, location), corrosion of reinforcing steel, spalling and delamination of cover, dampness and salt efflorescence. These are standard visual features in concrete condition surveys (ACI Committee 228, 2023).
 
-**Environmental context collected by the questionnaire** †: seismic zone, coastal salinity, hillside location, traffic vibration. Exposure matters because tolerable crack widths in reinforced concrete depend on it, from 0.41 mm in dry air down to 0.15 mm under seawater spray (ACI Committee 224, 2001, Table 4.1).
+**Three hazard families** †. The same visible signs can come from different causes, so one vision model serves all three; the questionnaire and the rules tell them apart:
+
+1. **Seismic damage and settlement** (Applied Technology Council, 1998; Driscoll, 1995).
+2. **Reinforcement corrosion**, from chlorides in coastal areas or from carbonation inland (ACI Committee 222, 2019).
+3. **Moisture and soluble salts in masonry**, including rising damp and efflorescence (Delgado et al., 2016).
+
+**Environmental context collected by the questionnaire** †: seismic zone, coastal salinity, humidity, hillside location, nearby railway or heavy traffic. Exposure matters because tolerable crack widths in reinforced concrete depend on it, from 0.41 mm in dry air down to 0.15 mm under seawater spray (ACI Committee 224, 2001, Table 4.1). Railway vibration is recorded as context but not diagnosed as a cause, since it is generally far too low to cause structural or cosmetic damage to buildings (Thompson et al., 2019).
+
+**Transferability.** The model will be trained on Colombian cases. Crack detectors lose accuracy on structures unlike those they were trained on (Koizumi et al., 2026), so use elsewhere requires fine-tuning with a small local sample †. The calibration card transfers unchanged, and the rules transfer to countries with similar practice: confined masonry is widely used in emerging economies, and Colombian findings on it can extend to Latin American countries with similar construction practices (Archbold et al., 2025).
+
+**Field workflow and sampling.** Visual survey → blind expert diagnosis → comparison with the decision matrix → applied repair in selected cases. Sample sizes and stratification are in [`docs/field-sampling-plan.md`](docs/field-sampling-plan.md).
 
 ## Fellowship timeline (12 months, proposed) †
 
@@ -75,7 +84,7 @@ The figures above are **targets**, not results.
 4. **Offline and sovereign †.** Inference runs entirely on the device. No account, cloud server or internet connection is needed to obtain a result.
 5. **Opt-in, anonymized data †.** Images and records are shared only with explicit consent and only when the device is back online. Location metadata (EXIF/GPS) is removed, and faces, house numbers and other identifying details are blurred or excluded before upload.
 6. **Community-owned open data †.** Shared data will be published under CC BY 4.0, with governance rules co-designed with participating communities.
-7. **Commercial neutrality †.** VICORE is non-profit. Recommendations use generic technical specifications and never name commercial brands or companies.
+7. **Commercial neutrality †.** VICORE is non-profit. Recommendations never name brands or companies; materials are specified by performance class, for example repair mortar classes R1–R4 of EN 1504-3 (CEN, 2005).
 
 ## Repository contents
 
@@ -85,7 +94,8 @@ VICORE-structural-triage/
 ├── README.md
 ├── CONTRIBUTING.md
 ├── docs/
-│   └── triage-decision-matrix.md
+│   ├── triage-decision-matrix.md
+│   └── field-sampling-plan.md
 └── assets/
     └── vicore-scale-card.svg
 ```
@@ -103,6 +113,7 @@ The card uses the ID-1 format of ISO/IEC 7810, 85.60 mm × 53.98 mm (ISO/IEC, 20
 
 **Standards and guidance documents**
 
+- ACI Committee 222. (2019). *Guide to Protection of Reinforcing Steel in Concrete against Corrosion* (ACI 222R-19). American Concrete Institute.
 - ACI Committee 224. (2001). *Control of Cracking in Concrete Structures* (ACI 224R-01). American Concrete Institute.
 - ACI Committee 224. (2007). *Causes, Evaluation, and Repair of Cracks in Concrete Structures* (ACI 224.1R-07). American Concrete Institute.
 - ACI Committee 228. (2023). *Visual Condition Survey of Concrete—Guide* (ACI PRC-228.4-23; supersedes ACI 201.1R-08). American Concrete Institute.
@@ -112,20 +123,25 @@ The card uses the ID-1 format of ISO/IEC 7810, 85.60 mm × 53.98 mm (ISO/IEC, 20
 - Applied Technology Council. (2005). *Field Manual: Postearthquake Safety Evaluation of Buildings* (ATC-20-1, 2nd ed.). Applied Technology Council.
 - Driscoll, R. (1995). *Assessment of Damage in Low-Rise Buildings, with Particular Reference to Progressive Foundation Movement* (BRE Digest 251, rev. ed.). Building Research Establishment.
 - FEMA. (2015). *Rapid Visual Screening of Buildings for Potential Seismic Hazards: A Handbook* (FEMA P-154, 3rd ed.). Federal Emergency Management Agency.
+- CEN. (2005). *EN 1504-3: Products and systems for the protection and repair of concrete structures — Part 3: Structural and non-structural repair*. European Committee for Standardization.
 - ISO/IEC. (2019). *Identification cards — Physical characteristics* (ISO/IEC 7810:2019). International Organization for Standardization.
 
 **Scientific literature**
 
+- Archbold, J., Carrillo, J., Orjuela Mejia, J., & Piedrahita, J. (2025). Seismic fragility assessment of confined masonry houses in Colombia. *Earthquake Spectra*. https://doi.org/10.1177/87552930251378782
 - Cha, Y.-J., Choi, W., & Büyüköztürk, O. (2017). Deep learning-based crack damage detection using convolutional neural networks. *Computer-Aided Civil and Infrastructure Engineering*, 32(5), 361–378.
+- Delgado, J. M. P. Q., Guimarães, A. S., de Freitas, V. P., Antepara, I., Kočí, V., & Černý, R. (2016). Salt damage and rising damp treatment in building structures. *Advances in Materials Science and Engineering*, 2016, 1280894.
 - Garrido-Jurado, S., Muñoz-Salinas, R., Madrid-Cuevas, F. J., & Marín-Jiménez, M. J. (2014). Automatic generation and detection of highly reliable fiducial markers under occlusion. *Pattern Recognition*, 47(6), 2280–2292.
 - Hartley, R., & Zisserman, A. (2004). *Multiple View Geometry in Computer Vision* (2nd ed.). Cambridge University Press.
 - Howard, A. G., Zhu, M., Chen, B., Kalenichenko, D., Wang, W., Weyand, T., Andreetto, M., & Adam, H. (2017). MobileNets: Efficient convolutional neural networks for mobile vision applications. *arXiv:1704.04861*.
 - Jacob, B., Kligys, S., Chen, B., Zhu, M., Tang, M., Howard, A., Adam, H., & Kalenichenko, D. (2018). Quantization and training of neural networks for efficient integer-arithmetic-only inference. In *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)* (pp. 2704–2713).
 - Jocher, G., Qiu, J., & Chaurasia, A. (2023). *Ultralytics YOLO* (Version 8.0.0) [Computer software]. AGPL-3.0. https://github.com/ultralytics/ultralytics
 - Koch, C., Georgieva, K., Kasireddy, V., Akinci, B., & Fieguth, P. (2015). A review on computer vision based defect detection and condition assessment of concrete and asphalt civil infrastructure. *Advanced Engineering Informatics*, 29(2), 196–210.
+- Koizumi, K., Murata, Y., Sakurai, A., Okada, Y., & Wakahara, T. (2026). Evaluation of training data selection strategies for automated concrete surface crack detection. *Artificial Intelligence and Data Science*, 7(2), 246–253.
 - Medrano-Sánchez, E. J., & Fabian, M. C. (2025). Challenges and solutions in reinforcing self-built homes: experiences from Villa Maria del Triunfo, Lima, Peru. *Frontiers in Built Environment*, 11, 1711028.
 - Ronneberger, O., Fischer, P., & Brox, T. (2015). U-Net: Convolutional networks for biomedical image segmentation. In *Medical Image Computing and Computer-Assisted Intervention – MICCAI 2015* (LNCS 9351, pp. 234–241). Springer.
 - Spencer, B. F., Jr., Hoskere, V., & Narazaki, Y. (2019). Advances in computer vision-based civil infrastructure inspection and monitoring. *Engineering*, 5(2), 199–222.
+- Thompson, D. J., Kouroussis, G., & Ntotsios, E. (2019). Modelling, simulation and evaluation of ground vibration caused by rail vehicles. *Vehicle System Dynamics*, 57(7), 936–983.
 - Yekrangnia, M. (2023). Seismic vulnerability assessment of masonry residential buildings in the older parts of Tehran through fragility curves and basic RVS scores. *Buildings*, 13(2), 302.
 
 ## Author
