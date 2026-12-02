@@ -1,1 +1,0 @@
-# VICORE-structural-triage
