@@ -13,6 +13,8 @@ Each case follows four steps †. They mirror the assessment sequence described 
 | 3. Conclusion | The decision matrix gives cause, risk level and a neutral repair specification; it is compared with the expert label | Agreement / disagreement record |
 | 4. Applied alternative (selected cases) | 3–5 controlled repairs or strengthening works, designed and supervised by a licensed engineer, with the owner's informed consent † | Before/after documentation |
 
+**Maestros de obra are co-researchers, not subjects †.** They help word the questionnaire in their own terms, take part in step 1 alongside the author, carry out the step 4 works under the engineer's supervision, and are credited in the dataset.
+
 The expert diagnosis in step 2 serves twice: as a training label and as the reference for validation. Blind diagnosis prevents the software from biasing the expert †.
 
 ## 2. Hazard families to sample
