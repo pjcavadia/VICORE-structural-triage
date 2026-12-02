@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="85.6mm" height="53.98mm" viewBox="0 0 85.6 53.98">
+  <title>VICORE Open Structural Scale Card</title>
+  <desc>Printable calibration card, ISO/IEC 7810 ID-1 size (85.60 mm x 53.98 mm). Print at 100 % scale (no "fit to page"). Verify the 0-70 mm ruler with a physical ruler before field use. CC BY 4.0.</desc>
+  <rect x="0" y="0" width="85.6" height="53.98" rx="3.18" ry="3.18" fill="#ffffff" stroke="#9e9e9e" stroke-width="0.15"/>
+  <g id="fiducial-top-left">
+    <rect x="1" y="1" width="6" height="6" fill="#000000"/>
+    <rect x="2" y="2" width="4" height="4" fill="#ffffff"/>
+    <rect x="2" y="2" width="2" height="2" fill="#000000"/>
+  </g>
+  <g id="fiducial-top-right">
+    <rect x="78.6" y="1" width="6" height="6" fill="#000000"/>
+    <rect x="79.6" y="2" width="4" height="4" fill="#ffffff"/>
+    <rect x="81.6" y="2" width="2" height="2" fill="#000000"/>
+  </g>
+  <g id="fiducial-bottom-left">
+    <rect x="1" y="46.98" width="6" height="6" fill="#000000"/>
+    <rect x="2" y="47.98" width="4" height="4" fill="#ffffff"/>
+    <rect x="2" y="49.98" width="2" height="2" fill="#000000"/>
+  </g>
+  <g id="fiducial-bottom-right">
+    <rect x="78.6" y="46.98" width="6" height="6" fill="#000000"/>
+    <rect x="79.6" y="47.98" width="4" height="4" fill="#ffffff"/>
+    <rect x="81.6" y="49.98" width="2" height="2" fill="#000000"/>
+  </g>
+  <g id="ruler-0-70mm" stroke="#000000" stroke-width="0.12" stroke-linecap="butt">
+    <line x1="7.8" y1="1.5" x2="77.8" y2="1.5"/>
+    <line x1="7.8" y1="1.5" x2="7.8" y2="5.0"/>
+    <line x1="8.8" y1="1.5" x2="8.8" y2="3.0"/>
+    <line x1="9.8" y1="1.5" x2="9.8" y2="3.0"/>
+    <line x1="10.8" y1="1.5" x2="10.8" y2="3.0"/>
+    <line x1="11.8" y1="1.5" x2="11.8" y2="3.0"/>
+    <line x1="12.8" y1="1.5" x2="12.8" y2="4.0"/>
+    <line x1="13.8" y1="1.5" x2="13.8" y2="3.0"/>
+    <line x1="14.8" y1="1.5" x2="14.8" y2="3.0"/>
+    <line x1="15.8" y1="1.5" x2="15.8" y2="3.0"/>
+    <line x1="16.8" y1="1.5" x2="16.8" y2="3.0"/>
+    <line x1="17.8" y1="1.5" x2="17.8" y2="5.0"/>
+    <line x1="18.8" y1="1.5" x2="18.8" y2="3.0"/>
+    <line x1="19.8" y1="1.5" x2="19.8" y2="3.0"/>
+    <line x1="20.8" y1="1.5" x2="20.8" y2="3.0"/>
+    <line x1="21.8" y1="1.5" x2="21.8" y2="3.0"/>
+    <line x1="22.8" y1="1.5" x2="22.8" y2="4.0"/>
+    <line x1="23.8" y1="1.5" x2="23.8" y2="3.0"/>
+    <line x1="24.8" y1="1.5" x2="24.8" y2="3.0"/>
+    <line x1="25.8" y1="1.5" x2="25.8" y2="3.0"/>
+    <line x1="26.8" y1="1.5" x2="26.8" y2="3.0"/>
+    <line x1="27.8" y1="1.5" x2="27.8" y2="5.0"/>
+    <line x1="28.8" y1="1.5" x2="28.8" y2="3.0"/>
+    <line x1="29.8" y1="1.5" x2="29.8" y2="3.0"/>
+    <line x1="30.8" y1="1.5" x2="30.8" y2="3.0"/>
+    <line x1="31.8" y1="1.5" x2="31.8" y2="3.0"/>
+    <line x1="32.8" y1="1.5" x2="32.8" y2="4.0"/>
+    <line x1="33.8" y1="1.5" x2="33.8" y2="3.0"/>
+    <line x1="34.8" y1="1.5" x2="34.8" y2="3.0"/>
+    <line x1="35.8" y1="1.5" x2="35.8" y2="3.0"/>
+    <line x1="36.8" y1="1.5" x2="36.8" y2="3.0"/>
+    <line x1="37.8" y1="1.5" x2="37.8" y2="5.0"/>
+    <line x1="38.8" y1="1.5" x2="38.8" y2="3.0"/>
+    <line x1="39.8" y1="1.5" x2="39.8" y2="3.0"/>
+    <line x1="40.8" y1="1.5" x2="40.8" y2="3.0"/>
+    <line x1="41.8" y1="1.5" x2="41.8" y2="3.0"/>
+    <line x1="42.8" y1="1.5" x2="42.8" y2="4.0"/>
+    <line x1="43.8" y1="1.5" x2="43.8" y2="3.0"/>
+    <line x1="44.8" y1="1.5" x2="44.8" y2="3.0"/>
+    <line x1="45.8" y1="1.5" x2="45.8" y2="3.0"/>
+    <line x1="46.8" y1="1.5" x2="46.8" y2="3.0"/>
+    <line x1="47.8" y1="1.5" x2="47.8" y2="5.0"/>
+    <line x1="48.8" y1="1.5" x2="48.8" y2="3.0"/>
+    <line x1="49.8" y1="1.5" x2="49.8" y2="3.0"/>
+    <line x1="50.8" y1="1.5" x2="50.8" y2="3.0"/>
+    <line x1="51.8" y1="1.5" x2="51.8" y2="3.0"/>
+    <line x1="52.8" y1="1.5" x2="52.8" y2="4.0"/>
+    <line x1="53.8" y1="1.5" x2="53.8" y2="3.0"/>
+    <line x1="54.8" y1="1.5" x2="54.8" y2="3.0"/>
+    <line x1="55.8" y1="1.5" x2="55.8" y2="3.0"/>
+    <line x1="56.8" y1="1.5" x2="56.8" y2="3.0"/>
+    <line x1="57.8" y1="1.5" x2="57.8" y2="5.0"/>
+    <line x1="58.8" y1="1.5" x2="58.8" y2="3.0"/>
+    <line x1="59.8" y1="1.5" x2="59.8" y2="3.0"/>
+    <line x1="60.8" y1="1.5" x2="60.8" y2="3.0"/>
+    <line x1="61.8" y1="1.5" x2="61.8" y2="3.0"/>
+    <line x1="62.8" y1="1.5" x2="62.8" y2="4.0"/>
+    <line x1="63.8" y1="1.5" x2="63.8" y2="3.0"/>
+    <line x1="64.8" y1="1.5" x2="64.8" y2="3.0"/>
+    <line x1="65.8" y1="1.5" x2="65.8" y2="3.0"/>
+    <line x1="66.8" y1="1.5" x2="66.8" y2="3.0"/>
+    <line x1="67.8" y1="1.5" x2="67.8" y2="5.0"/>
+    <line x1="68.8" y1="1.5" x2="68.8" y2="3.0"/>
+    <line x1="69.8" y1="1.5" x2="69.8" y2="3.0"/>
+    <line x1="70.8" y1="1.5" x2="70.8" y2="3.0"/>
+    <line x1="71.8" y1="1.5" x2="71.8" y2="3.0"/>
+    <line x1="72.8" y1="1.5" x2="72.8" y2="4.0"/>
+    <line x1="73.8" y1="1.5" x2="73.8" y2="3.0"/>
+    <line x1="74.8" y1="1.5" x2="74.8" y2="3.0"/>
+    <line x1="75.8" y1="1.5" x2="75.8" y2="3.0"/>
+    <line x1="76.8" y1="1.5" x2="76.8" y2="3.0"/>
+    <line x1="77.8" y1="1.5" x2="77.8" y2="5.0"/>
+  </g>
+  <g id="ruler-labels" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="2" fill="#000000" text-anchor="middle">
+    <text x="7.8" y="7.4" text-anchor="start">0</text>
+    <text x="17.8" y="7.4">10</text>
+    <text x="27.8" y="7.4">20</text>
+    <text x="37.8" y="7.4">30</text>
+    <text x="47.8" y="7.4">40</text>
+    <text x="57.8" y="7.4">50</text>
+    <text x="67.8" y="7.4">60</text>
+    <text x="77.8" y="7.4" text-anchor="end">70</text>
+  </g>
+  <text x="42.8" y="10.4" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="1.7" fill="#000000" text-anchor="middle">mm</text>
+  <g id="crack-width-comparator">
+    <text x="42.8" y="14.2" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="2" font-weight="bold" fill="#000000" text-anchor="middle">CRACK WIDTH COMPARATOR (mm)</text>
+    <rect x="13.9" y="16" width="0.2" height="15" fill="#000000"/>
+    <text x="14.0" y="34.4" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#000000" text-anchor="middle">0.2</text>
+    <rect x="25.25" y="16" width="0.5" height="15" fill="#000000"/>
+    <text x="25.5" y="34.4" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#000000" text-anchor="middle">0.5</text>
+    <rect x="36.5" y="16" width="1.0" height="15" fill="#000000"/>
+    <text x="37.0" y="34.4" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#000000" text-anchor="middle">1.0</text>
+    <rect x="47.5" y="16" width="2.0" height="15" fill="#000000"/>
+    <text x="48.5" y="34.4" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#000000" text-anchor="middle">2.0</text>
+    <rect x="58.5" y="16" width="3.0" height="15" fill="#000000"/>
+    <text x="60.0" y="34.4" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#000000" text-anchor="middle">3.0</text>
+    <rect x="69.0" y="16" width="5.0" height="15" fill="#000000"/>
+    <text x="71.5" y="34.4" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="2.2" fill="#000000" text-anchor="middle">5.0</text>
+  </g>
+  <text x="42.8" y="40.2" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="2.5" font-weight="bold" fill="#000000" text-anchor="middle">VICORE Open Structural Scale Card — CC BY 4.0</text>
+  <text x="42.8" y="44" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="1.6" fill="#333333" text-anchor="middle">Print at 100 % (no scaling) · Check ruler before use · Not a professional assessment</text>
+  <text x="42.8" y="51" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="1.6" fill="#333333" text-anchor="middle">VICORE-structural-triage · v0.1 (pre-launch)</text>
+</svg>
