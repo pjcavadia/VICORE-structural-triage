@@ -1,0 +1,129 @@
+# VICORE country profile: CO-NSR10 (Colombia)
+#
+# Status: v0.2-draft. VICORE is pre-launch: no released app, no trained model, no field data,
+# 0 active users. Nothing in this file has been reviewed by experts yet.
+# License: MIT (see LICENSE in the repository root).
+#
+# This file holds what changes from one country to the next: the normative basis, the width
+# bands, the calibration scope, the seismic lookup and the parameters that are still open.
+# The rules in matrix.yaml refer to these values by name and carry no country-specific numbers.
+#
+# Reading the basis tags (here and in matrix.yaml):
+#   sources: [key, ...]   published standards or studies; keys are listed under `references`,
+#                         and the full APA entries are in docs/triage-decision-matrix.md.
+#   author_hypothesis     the author's proposal (a dagger in the documents). It stays open
+#                         until the first expert review.
+
+schema_version: "0.2"
+profile_id: CO-NSR10
+country: Colombia
+iso_3166_1_alpha2: CO
+status: draft
+languages: [es, en]
+
+scope:
+  calibrated_for: >-
+    Colombian self-built houses of one and two storeys: confined masonry, masonry without a
+    complete confining frame, and houses of timber and nails.
+  max_storeys: 2
+  normative_scope_note: >-
+    NSR-10 Title E (clause E.1.1.1) sets the requirements for one- and two-storey houses of
+    confined masonry or cement-plastered bahareque (bahareque encementado), and E.1.1.1.1
+    limits it to use group I. Masonry without a complete confining frame and houses of timber
+    and nails are not what the title was written for. That reading is the author's.
+  basis: {sources: [nsr10_title_e], author_hypothesis: true}
+
+seismic:
+  hazard_levels: [low, intermediate, high]
+  definition: {source: nsr10_title_a, clause: "A.2.3 and Table A.2.3-1 (hazard level from Aa and Av)"}
+  municipality_table: {source: nsr10_title_a, clause: "Appendix A-4", file: null}   # not transcribed yet
+  default_if_unknown: high
+  used_by_rules: []   # no rule reads the zone yet; see open question 3 in docs/triage-decision-matrix.md
+
+width_bands:
+  unit: mm
+  names: [B1, B2, B3, B4]
+  edges: [0.2, 1.0, 3.0]          # a width equal to an edge falls in the higher band
+  basis:
+    sources: [aci_224r_01, driscoll_1995]
+    author_hypothesis: true
+    note: >-
+      The edges match the comparator printed on the scale card. For concrete, ACI 224R-01
+      Table 4.1 gives reasonable crack widths between 0.10 and 0.41 mm depending on exposure.
+      For masonry, the edges are tighter than the BRE Digest 251 categories on purpose,
+      because VICORE targets seismic regions.
+  overrides:
+    - id: rc_sea_spray
+      applies_if: {q_element: [column, beam, slab], q_coast: [coastal]}
+      edges: [0.15, 1.0, 3.0]
+      basis:
+        sources: [aci_224r_01]
+        note: >-
+          0.15 mm is the ACI 224R-01 guide value for seawater spray. It is finer than the
+          smallest mark on the card (0.2 mm), so photo resolution will limit it in practice.
+  reference_values_mm:               # context only; no rule reads these
+    dry_air: 0.41
+    humid_air_or_soil: 0.30
+    seawater_spray: 0.15
+
+confinement:
+  source: nsr10_title_e
+  definitions_clause: E.1.2           # section heading: "Definiciones"
+  wall_function_clauses: [E.3.1.1.1, E.3.1.1.2, E.3.1.2]   # confined structural walls; non-structural walls
+  confining_columns:                  # "columnas de confinamiento" (columnetas in everyday speech)
+    clause: E.4.3
+    location_clause: E.4.3.3          # section heading: "Ubicación"
+    spacing_cap_m: 4.0                # one of the limits that E.4.3.3 sets; the clause also sets stricter ones
+  confining_beams:                    # "vigas de confinamiento" (vigas de amarre in everyday speech)
+    clause: E.4.4
+    location_clause: E.4.4.3          # section heading: "Ubicación"
+  visual_check:
+    complete_if: {q_columns: all, q_tiebeam: continuous}
+    limit: >-
+      A photo and a few questions cannot verify reinforcement, concrete strength or detailing.
+      "Complete" means only that a frame of columns and beams is visible.
+
+calibration_card:
+  file: assets/vicore-scale-card.svg
+  format: ISO/IEC 7810 ID-1
+  size_mm: [85.60, 53.98]
+  print_scale_percent: 100
+  ruler_mm: [0, 70]
+  comparator_marks_mm: [0.2, 0.5, 1.0, 2.0, 3.0, 5.0]
+
+repair_specification:
+  rule: "Specify repairs by performance class, never by product or brand."
+  mortar_classes:
+    source: en_1504_3
+    R1: {min_compressive_strength_mpa: 10}
+    R2: {min_compressive_strength_mpa: 15}
+    R3: {min_compressive_strength_mpa: 25}
+    R4: {min_compressive_strength_mpa: 45}
+  local_standard_equivalents: null    # to be identified with Colombian reviewers
+
+open_parameters:
+  recheck_interval_days: null         # open question 9; the app says "later" while this is null
+  municipality_table_file: null       # transcription of NSR-10 Appendix A-4 is pending
+  width_band_validation: pending      # the edges are tested in the blind validation
+
+references:
+  nsr10_title_a: "AIS (2010), NSR-10 Title A"
+  nsr10_title_e: "AIS (2010), NSR-10 Title E"
+  aci_222r_19: "ACI Committee 222 (2019)"
+  aci_224r_01: "ACI Committee 224 (2001)"
+  aci_224_1r_07: "ACI Committee 224 (2007)"
+  aci_228_4_23: "ACI Committee 228 (2023)"
+  aci_364_1r_19: "ACI Committee 364 (2019)"
+  aci_546_23: "ACI Committee 546 (2023)"
+  archbold_2025: "Archbold et al. (2025)"
+  ascc_2011: "ASCC (2011)"
+  atc20_1: "Applied Technology Council (2005)"
+  callejas_2018: "Callejas Ch. et al. (2018)"
+  delgado_2016: "Delgado et al. (2016)"
+  driscoll_1995: "Driscoll (1995)"
+  en_1504_3: "CEN (2005)"
+  fema306: "Applied Technology Council (1998)"
+  thompson_2019: "Thompson et al. (2019)"
+  tipacti_rivas_2025: "Tipacti & Rivas (2025)"
+  usace_1989: "U.S. Army Corps of Engineers (1989)"
+  yekrangnia_2023: "Yekrangnia (2023)"
