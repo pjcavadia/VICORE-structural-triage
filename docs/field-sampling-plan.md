@@ -32,7 +32,7 @@ Typologies are confined masonry, unconfined masonry, reinforced concrete, and ti
 
 **Unit.** The unit is the element in a house, not the photo, because photos of one element are correlated. The data are split by house into a development set and a validation set that nobody touches until the blind validation in Q3, so that no house appears in both †. Detectors lose accuracy on structures unseen in training (Koizumi et al., 2026), which is why the split matters.
 
-**Strata.** Cases are stratified by agent and typology (Cochran, 1977). Each stratum is sampled in at least three localities to capture variation in materials, light and workmanship †. The pilot municipality and the community partners are not yet confirmed.
+**Strata.** Cases are stratified by agent and typology (Cochran, 1977). Each stratum is sampled in at least three localities to capture variation in materials, light and workmanship †. Pilot municipalities are not chosen yet; the aim is to cover the Caribbean coast, the Pacific coast and the interior †. The pilot municipality and the community partners are not yet confirmed.
 
 ### 3.1 Validation sample
 
@@ -60,7 +60,7 @@ Repairs are specified by performance class and never by brand. For repair mortar
 
 ## 5. Ethics
 
-Written informed consent comes first; shared data carry no faces, house numbers or location. A Level 4 finding in the field leads to an immediate referral to the local risk-management office, whatever the study design. Whether an ethics committee has to approve the protocol is to be confirmed †.
+Written informed consent comes first; shared data carry no faces, house numbers or location. A Level 4 finding in the field leads to an immediate referral to the local risk-management office, whatever the study design. The author's position is that no ethics committee review applies, because the work is training and the community is not the object of study †; the supervisors and the university confirm this before the first visit. Photos and records of a household are personal data, so Colombian data-protection rules (Congreso de la República de Colombia, 2012) apply to how they are stored and shared †.
 
 ## 6. Limits
 
@@ -79,6 +79,7 @@ Q1 (June to August 2027): protocol, consent form, card tests, first visits. Q2 (
 - CEN. (2005). *EN 1504-3: Products and systems for the protection and repair of concrete structures — Part 3: Structural and non-structural repair*. European Committee for Standardization.
 - Cho, J., Lee, K., Shin, E., Choy, G., & Do, S. (2015). How much data is needed to train a medical image deep learning system to achieve necessary high accuracy? *arXiv:1511.06348*. https://arxiv.org/abs/1511.06348
 - Cochran, W. G. (1977). *Sampling Techniques* (3rd ed.). Wiley.
+- Congreso de la República de Colombia. (2012). *Ley 1581 de 2012, por la cual se dictan disposiciones generales para la protección de datos personales*.
 - Delgado, J. M. P. Q., Guimarães, A. S., de Freitas, V. P., Antepara, I., Kočí, V., & Černý, R. (2016). Salt damage and rising damp treatment in building structures. *Advances in Materials Science and Engineering*, 2016, 1280894. https://doi.org/10.1155/2016/1280894
 - Driscoll, R. (1995). *Assessment of Damage in Low-Rise Buildings, with Particular Reference to Progressive Foundation Movement* (BRE Digest 251, rev. ed.). Building Research Establishment. https://bregroup.com/store/bookshop/assessment-of-damage-in-low-rise-buildings-progressive-foundation-movement-revised-1995-dg-251
 - Koizumi, K., Murata, Y., Sakurai, A., Okada, Y., & Wakahara, T. (2026). Evaluation of training data selection strategies for automated concrete surface crack detection. *Artificial Intelligence and Data Science*, 7(2), 246–253. https://www.jstage.jst.go.jp/article/jsceiii/7/2/7_246/_article/-char/en
