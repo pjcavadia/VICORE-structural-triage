@@ -1,4 +1,4 @@
-# VICORE field workflow and sampling plan, v0.2 (draft)
+# VICORE field workflow and sampling plan, v0.1 (draft)
 
 > **Status: pre-launch plan.** No sampling has started. The photo and record counts below are targets, and the sample sizes are planning calculations with assumed inputs. Author and year citations refer to Section 8. Items marked **†** are the author's own proposal.
 
