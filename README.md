@@ -16,7 +16,7 @@ Offline structural triage for self-built houses: a phone photo, a printed card a
 | Clinical records (field protocol) | 0 | 300 or more |
 | Vision model | none | quantized v0.1 in Q2 |
 | Android app | none | closed offline version in Q2; public v1.0 in Q4 |
-| Rules | matrix v0.2, draft, unreviewed | expert review in Q1; blind validation in Q3 |
+| Rules | matrix v0.1, draft, unreviewed | expert review in Q1; blind validation in Q3 |
 | Retrofit pilots | 0 | 3 to 5, supervised by a licensed engineer |
 | Expert reviewers and community partners | not yet confirmed | to be confirmed |
 | Pilot municipalities | not yet chosen | at least one on the Caribbean coast, one on the Pacific coast and one in the interior † |
@@ -61,7 +61,7 @@ The plan covers June 2027 to May 2028 † and the figures are targets.
 
 | Quarter | Period | Work |
 |---|---|---|
-| Q1 | June to August 2027 | Matrix v0.2 to expert review; field protocol and consent; first field visits toward 3,000+ photos and 300+ clinical records; Spanish wording with maestros de obra |
+| Q1 | June to August 2027 | Matrix v0.1 to expert review; field protocol and consent; first field visits toward 3,000+ photos and 300+ clinical records; Spanish wording with maestros de obra |
 | Q2 | September to November 2027 | Quantized models v0.1; closed offline Android app |
 | Q3 | December 2027 to February 2028 | Blind validation with pathology experts; 3 to 5 physical retrofit pilots |
 | Q4 | March to May 2028 | Public VICORE v1.0, dataset v1 and illustrated guides for maestros de obra |
