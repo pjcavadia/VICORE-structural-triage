@@ -19,6 +19,7 @@ Offline structural triage for self-built houses: a phone photo, a printed card a
 | Rules | matrix v0.2, draft, unreviewed | expert review in Q1; blind validation in Q3 |
 | Retrofit pilots | 0 | 3 to 5, supervised by a licensed engineer |
 | Expert reviewers and community partners | not yet confirmed | to be confirmed |
+| Pilot municipalities | not yet chosen | at least one on the Caribbean coast, one on the Pacific coast and one in the interior † |
 
 ## The problem
 
@@ -73,7 +74,7 @@ The sampling logic (Buderer, 1996; Cochran, 1977) is in [docs/field-sampling-pla
 - Assessment before rehabilitation calls for a professional evaluation (ACI Committee 364, 2019). Level 4 tells the family to leave and to call local risk management †.
 - Inference runs on the device, with no account or connection †.
 - Sharing photos is opt-in. Location metadata is removed, and faces and house numbers are excluded †.
-- Shared data are published under CC BY 4.0, with governance to be agreed with the communities involved †.
+- Shared data are published under CC BY 4.0, with governance to be agreed with the communities involved †. The author has released an open dataset before, on temperatures of a reinforced-concrete section (Cavadia et al., 2025).
 - Repairs are specified by performance class, never by brand; for example mortar classes R1 to R4 of EN 1504-3 (CEN, 2005) †.
 
 ## Repository
@@ -115,6 +116,7 @@ Reviews of the rules, field knowledge and critical feedback matter most at this 
 - AIS — Asociación Colombiana de Ingeniería Sísmica. (2010). *Reglamento colombiano de construcción sismo resistente NSR-10: Título E, Casas de uno y dos pisos*. https://www.idrd.gov.co/sites/default/files/documentos/Construcciones/5titulo-e-nsr-100.pdf
 - Applied Technology Council. (2005). *Field Manual: Postearthquake Safety Evaluation of Buildings* (ATC-20-1, 2nd ed.). Applied Technology Council. https://store.atcouncil.org/products/field-manual-postearthquake-safety-evaluation-of-buildings-2nd-edition
 - Buderer, N. M. F. (1996). Statistical methodology: I. Incorporating the prevalence of disease into the sample size calculation for sensitivity and specificity. *Academic Emergency Medicine*, 3(9), 895–900. https://doi.org/10.1111/j.1553-2712.1996.tb03538.x
+- Cavadia, P., Benjumea, J. M., Begambre, O., Osorio, E., & Mantilla, M. A. (2025). An open database of the internal and surface temperatures of a reinforced-concrete slab-on-I-beam section. *Data*, 10(2), 21. https://doi.org/10.3390/data10020021
 - CEN. (2005). *EN 1504-3: Products and systems for the protection and repair of concrete structures — Part 3: Structural and non-structural repair*. European Committee for Standardization.
 - Cochran, W. G. (1977). *Sampling Techniques* (3rd ed.). Wiley.
 - Hausler Strand, E., & Caballero, J. (2015, October). How Colombia is preparing for its next earthquake. *World Economic Forum*. https://www.weforum.org/stories/2015/10/how-colombia-is-preparing-for-its-next-earthquake/
