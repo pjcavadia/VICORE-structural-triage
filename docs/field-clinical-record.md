@@ -1,6 +1,6 @@
 # Field protocol and clinical record (draft)
 
-> **Status: pre-launch.** No visit has taken place and the record has no data. This protocol is a plan that still needs the approval of the author's supervisors and, if required, of an ethics committee (status to be confirmed). Items marked **†** are the author's own proposal; author and year citations refer to the end of the page.
+> **Status: pre-launch.** No visit has taken place and the record has no data. This protocol is a plan that still needs the approval of the author's supervisors. The author's position is that no ethics committee review applies, because the work is training for maestros de obra and families and the community is not the object of study †; the supervisors and the university confirm this. Items marked **†** are the author's own proposal; author and year citations refer to the end of the page.
 
 The target of the field work is 300 or more pathology records and 3,000 or more labelled photos. These are targets, not results. The sampling logic is in [field-sampling-plan.md](field-sampling-plan.md). The record has one row per element and symptom, and the empty header is in [`data/clinical-record-template.csv`](../data/clinical-record-template.csv).
 
