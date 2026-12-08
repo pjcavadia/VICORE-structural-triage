@@ -1,6 +1,6 @@
 # VICORE country profile: CO-NSR10 (Colombia)
 #
-# Status: v0.2-draft. VICORE is pre-launch: no released app, no trained model, no field data,
+# Status: v0.1-draft. VICORE is pre-launch: no released app, no trained model, no field data,
 # 0 active users. Nothing in this file has been reviewed by experts yet.
 # License: MIT (see LICENSE in the repository root).
 #
@@ -14,7 +14,7 @@
 #   author_hypothesis     the author's proposal (a dagger in the documents). It stays open
 #                         until the first expert review.
 
-schema_version: "0.2"
+schema_version: "0.1"
 profile_id: CO-NSR10
 country: Colombia
 iso_3166_1_alpha2: CO
