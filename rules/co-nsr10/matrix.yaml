@@ -1,4 +1,4 @@
-# VICORE triage matrix, country module CO-NSR10, v0.2-draft
+# VICORE triage matrix, country module CO-NSR10, v0.1-draft
 #
 # Status: modular base for the first expert review (planned for Q1 of the fellowship year).
 # VICORE is pre-launch: no released app, no trained model, no field data, 0 active users.
@@ -25,7 +25,7 @@
 # Variables a condition can read: visual_symptom, width_band, every question id, and the
 # derived value confinement. A question that does not apply reads as not_applicable.
 
-schema_version: "0.2"
+schema_version: "0.1"
 country_profile: CO-NSR10
 profile_file: profile.yaml
 status: draft
@@ -322,7 +322,7 @@ modifiers:
     if: {q_progression: [new_or_growing]}
     raise_level: 1
     cap: 4
-    origin: "v0.1 section 3, rule 3"
+    origin: "preliminary section 3, rule 3"
 
 rules:
   # Global safety rules: they apply to any symptom.
@@ -334,7 +334,7 @@ rules:
     level: 4
     actions: [evacuate_and_call, shoring_qualified_only, engineer_decides]
     rationale: "Signs of possible loss of capacity or instability override every other rule."
-    origin: "v0.1 section 3 rule 1, and row 13 for the last option"
+    origin: "preliminary section 3 rule 1, and row 13 for the last option"
     basis: {sources: [atc20_1, fema306], note: "The list is to be checked against ATC-20-1 and FEMA 306 during expert review."}
   - id: G-02
     scope: global
@@ -344,7 +344,7 @@ rules:
     level: 3
     actions: [engineer_inspection]
     rationale: "Without a measured width the engine cannot place the mark in a band, so it takes the cautious side."
-    origin: "v0.1 section 3 rule 2 and decision flow"
+    origin: "preliminary section 3 rule 2 and decision flow"
     basis: {sources: []}
   - id: G-03
     scope: global
@@ -354,7 +354,7 @@ rules:
     level: 3
     actions: [engineer_inspection, limited_coverage_notice]
     rationale: "The rules were written for one- and two-storey houses, the range Title E of NSR-10 deals with; beyond it the result stays cautious."
-    origin: "new in v0.2"
+    origin: "new"
     basis: {sources: [nsr10_title_e]}
   - id: G-04
     scope: global
@@ -364,7 +364,7 @@ rules:
     level: 3
     actions: [engineer_inspection]
     rationale: "A bulge or a gap at the edges means the wall has moved relative to its supports."
-    origin: "new in v0.2"
+    origin: "new"
     basis: {sources: []}
 
   # mechanical_geotechnical
@@ -375,7 +375,7 @@ rules:
     level: 3
     actions: [engineer_retaining_check, stop_water_source]
     rationale: "Soil or fill higher than the floor pushes on the wall, and wet soil adds water pressure. A masonry wall that only divides rooms is not normally designed for that load. Damp, fissures or cracks on such a wall are read as load signs, never as a finish problem."
-    origin: "new in v0.2"
+    origin: "new"
     basis: {sources: [usace_1989], note: "The source gives earth plus water pressure on retaining walls. Applying it to masonry walls that were not designed for it is the author's hypothesis."}
   - id: MG-02
     pathology_agent: mechanical_geotechnical
@@ -388,7 +388,7 @@ rules:
     level: 4
     actions: [evacuate_and_call, shoring_qualified_only, engineer_decides]
     rationale: "A retaining wall that moves, cracks horizontally or opens wide may be near its limit, and the load grows quickly with the height of retained soil."
-    origin: "new in v0.2"
+    origin: "new"
     basis: {sources: [usace_1989], note: "The thresholds are the author's hypothesis."}
   - id: MG-03
     pathology_agent: mechanical_geotechnical
@@ -397,7 +397,7 @@ rules:
     level: 3
     actions: [engineer_inspection, monitor_document]
     rationale: "Cracks with jamming doors, sloping floors or gaps at the base point to foundation movement, which needs monitoring and an engineer's assessment."
-    origin: "new in v0.2"
+    origin: "new"
     basis: {sources: [driscoll_1995]}
   - id: MG-04
     pathology_agent: mechanical_geotechnical
@@ -406,7 +406,7 @@ rules:
     level: 3
     actions: [engineer_inspection]
     rationale: "An added floor, a roof tank or heavy storage loads walls and foundations that were not designed for it."
-    origin: "new in v0.2"
+    origin: "new"
     basis: {sources: []}
   - id: MG-05
     pathology_agent: mechanical_geotechnical
@@ -415,7 +415,7 @@ rules:
     level: 1
     actions: [monitor_document]
     rationale: "A fine vertical or map-like mark with no other sign sits below the guide values for crack width in most exposures. It is documented and watched."
-    origin: "v0.1 rows 1, 5 and 8"
+    origin: "preliminary rows 1, 5 and 8"
     basis: {sources: [aci_224r_01, aci_224_1r_07]}
   - id: MG-06
     pathology_agent: mechanical_geotechnical
@@ -424,7 +424,7 @@ rules:
     level: 3
     actions: [engineer_inspection]
     rationale: "A mark at or above the first band edge in a column, beam or slab can affect durability or capacity. An engineer assesses cause and capacity before any repair."
-    origin: "v0.1 rows 2, 6 and 9; the cases those rows do not list are the author's extension"
+    origin: "preliminary rows 2, 6 and 9; the cases those rows do not list are the author's extension"
     basis: {sources: [aci_364_1r_19, aci_228_4_23]}
   - id: MG-07
     pathology_agent: mechanical_geotechnical
@@ -433,7 +433,7 @@ rules:
     level: 3
     actions: [engineer_inspection]
     rationale: "A diagonal crack in a beam may be shear cracking, even when it is fine."
-    origin: "v0.1 row 7, extended below 0.2 mm"
+    origin: "preliminary row 7, extended below 0.2 mm"
     basis: {sources: [aci_364_1r_19]}
   - id: MG-08
     pathology_agent: mechanical_geotechnical
@@ -442,7 +442,7 @@ rules:
     level: 4
     actions: [evacuate_and_call, shoring_qualified_only, engineer_decides]
     rationale: "A wide diagonal crack in a beam may be a shear failure in progress."
-    origin: "v0.1 row 7"
+    origin: "preliminary row 7"
     basis: {sources: [aci_364_1r_19]}
 
   # seismic_unconfined
@@ -456,7 +456,7 @@ rules:
     level: 1
     actions: [monitor_document, repair_finish_after_cause_fixed]
     rationale: "Fine marks in the finish of a confined wall, or of a wall that carries no load, are monitored and repaired as finishes."
-    origin: "v0.1 row 11"
+    origin: "preliminary row 11"
     basis: {sources: [driscoll_1995]}
   - id: SU-02
     pathology_agent: seismic_unconfined
@@ -465,7 +465,7 @@ rules:
     level: 2
     actions: [maestro_nonstructural, monitor_document]
     rationale: "In a load-bearing wall without a complete frame, a maestro de obra checks whether the mark really is only in the finish."
-    origin: "new in v0.2; v0.1 row 14 put every visible mark in this wall type at Yellow, and only fissures move down"
+    origin: "new; preliminary row 14 put every visible mark in this wall type at Yellow, and only fissures move down"
     basis: {sources: [yekrangnia_2023]}
   - id: SU-03
     pathology_agent: seismic_unconfined
@@ -477,7 +477,7 @@ rules:
     level: 2
     actions: [maestro_nonstructural, monitor_document]
     rationale: "A crack, unlike a fissure, is more than a finish defect even when it is narrow. A maestro de obra looks at it and it is monitored."
-    origin: "v0.1 row 11, refined by the fissure and crack distinction"
+    origin: "preliminary row 11, refined by the fissure and crack distinction"
     basis: {sources: [driscoll_1995]}
   - id: SU-04
     pathology_agent: seismic_unconfined
@@ -486,7 +486,7 @@ rules:
     level: 3
     actions: [engineer_inspection, engineer_confinement_evaluation]
     rationale: "A diagonal or stair-step crack of this width in a confined panel needs an engineer. Repair may include a wire mesh and mortar overlay under design."
-    origin: "v0.1 row 12"
+    origin: "preliminary row 12"
     basis: {sources: [tipacti_rivas_2025]}
   - id: SU-05
     pathology_agent: seismic_unconfined
@@ -495,7 +495,7 @@ rules:
     level: 4
     actions: [evacuate_and_call, shoring_qualified_only, engineer_decides]
     rationale: "A crack this wide in a confined panel is treated as a loss of capacity."
-    origin: "v0.1 row 13"
+    origin: "preliminary row 13"
     basis: {sources: []}
   - id: SU-06
     pathology_agent: seismic_unconfined
@@ -504,7 +504,7 @@ rules:
     level: 3
     actions: [engineer_inspection]
     rationale: "A wide crack in a partition suggests that the structure around it has moved."
-    origin: "new in v0.2"
+    origin: "new"
     basis: {sources: []}
   - id: SU-07
     pathology_agent: seismic_unconfined
@@ -513,7 +513,7 @@ rules:
     level: 3
     actions: [engineer_inspection, engineer_confinement_evaluation]
     rationale: "Masonry without a complete confining frame is more vulnerable to earthquakes, so any crack in a load-bearing wall needs an engineer."
-    origin: "v0.1 row 14"
+    origin: "preliminary row 14"
     basis: {sources: [yekrangnia_2023, archbold_2025]}
   - id: SU-08
     pathology_agent: seismic_unconfined
@@ -522,7 +522,7 @@ rules:
     level: 4
     actions: [evacuate_and_call, shoring_qualified_only, engineer_decides]
     rationale: "A crack this wide in a wall with no complete frame is treated as a loss of capacity."
-    origin: "v0.1 rows 13 and 15"
+    origin: "preliminary rows 13 and 15"
     basis: {sources: []}
   - id: SU-09
     pathology_agent: seismic_unconfined
@@ -534,7 +534,7 @@ rules:
     level: 4
     actions: [evacuate_and_call, shoring_qualified_only, engineer_decides]
     rationale: "Cracks where walls meet, separation between walls or bulging, in a wall with no complete frame, point to out-of-plane failure."
-    origin: "v0.1 row 15"
+    origin: "preliminary row 15"
     basis: {sources: []}
   - id: SU-10
     pathology_agent: seismic_unconfined
@@ -543,7 +543,7 @@ rules:
     level: 3
     actions: [engineer_inspection]
     rationale: "These patterns in a column may be earthquake damage, and capacity has to be assessed before any repair."
-    origin: "v0.1 row 3"
+    origin: "preliminary row 3"
     basis: {sources: [aci_364_1r_19]}
   - id: SU-11
     pathology_agent: seismic_unconfined
@@ -552,7 +552,7 @@ rules:
     level: 4
     actions: [evacuate_and_call, shoring_qualified_only, engineer_decides]
     rationale: "A wide crack of this kind in a column is treated as a loss of capacity."
-    origin: "v0.1 row 3"
+    origin: "preliminary row 3"
     basis: {sources: [aci_364_1r_19]}
   - id: SU-12
     pathology_agent: seismic_unconfined
@@ -561,7 +561,7 @@ rules:
     level: 3
     actions: [engineer_inspection]
     rationale: "Cracking at a beam-column joint may be earthquake damage, as it is in a column."
-    origin: "v0.1 row 3, extended to beams"
+    origin: "preliminary row 3, extended to beams"
     basis: {sources: [aci_364_1r_19]}
   - id: SU-13
     pathology_agent: seismic_unconfined
@@ -570,7 +570,7 @@ rules:
     level: 3
     actions: [engineer_inspection, limited_coverage_notice]
     rationale: "VICORE has little evidence on houses of timber and nails, so any visible symptom takes the cautious side until field data exist."
-    origin: "new in v0.2"
+    origin: "new"
     basis: {sources: []}
 
   # chemical_coastal
@@ -581,7 +581,7 @@ rules:
     level: 4
     actions: [evacuate_and_call, shoring_qualified_only, engineer_decides]
     rationale: "Exposed, corroded bars with visible section loss in a structural member are a loss of capacity."
-    origin: "v0.1 rows 4 and 10"
+    origin: "preliminary rows 4 and 10"
     basis: {sources: [aci_222r_19]}
   - id: CC-02
     pathology_agent: chemical_coastal
@@ -590,7 +590,7 @@ rules:
     level: 3
     actions: [engineer_inspection, engineer_corrosion_evaluation]
     rationale: "Rust stains and chipped cover on concrete members call for an assessment of cover depth and corrosion, whether the site is coastal or inland."
-    origin: "v0.1 rows 2 and 16"
+    origin: "preliminary rows 2 and 16"
     basis: {sources: [aci_222r_19, aci_546_23]}
   - id: CC-03
     pathology_agent: chemical_coastal
@@ -599,7 +599,7 @@ rules:
     level: 3
     actions: [engineer_inspection, engineer_corrosion_evaluation]
     rationale: "A mark that follows a bar suggests corrosion. Surface crack width is not a reliable guide to corrosion, so the mark is judged by its pattern."
-    origin: "v0.1 rows 2 and 16, and section 3 rule 4"
+    origin: "preliminary rows 2 and 16, and section 3 rule 4"
     basis: {sources: [aci_222r_19, ascc_2011]}
   - id: CC-04
     pathology_agent: chemical_coastal
@@ -608,7 +608,7 @@ rules:
     level: 3
     actions: [engineer_inspection, engineer_corrosion_evaluation]
     rationale: "Chlorides make corrosion signs more serious near the sea; ACI 224R-01 sets its tightest guide value for crack width at seawater spray."
-    origin: "v0.1 section 3 rule 6"
+    origin: "preliminary section 3 rule 6"
     basis: {sources: [aci_224r_01]}
   - id: CC-05
     pathology_agent: chemical_coastal
@@ -617,7 +617,7 @@ rules:
     level: 2
     actions: [maestro_nonstructural, monitor_document]
     rationale: "Rust stains on a wall have many possible sources. A maestro de obra traces the source and watches for spread."
-    origin: "new in v0.2"
+    origin: "new"
     basis: {sources: []}
   - id: CC-06
     pathology_agent: chemical_coastal
@@ -626,7 +626,7 @@ rules:
     level: 2
     actions: [maestro_nonstructural, stop_water_source]
     rationale: "Salts near the sea can hide corrosion. A maestro de obra finds the water source and checks for corrosion signs."
-    origin: "v0.1 row 18, coastal case"
+    origin: "preliminary row 18, coastal case"
     basis: {sources: [delgado_2016]}
   - id: CC-07
     pathology_agent: chemical_coastal
@@ -635,7 +635,7 @@ rules:
     level: 3
     actions: [engineer_inspection, stop_water_source]
     rationale: "Crumbling units or mortar mean the wall is losing section to salts or water."
-    origin: "v0.1 row 17"
+    origin: "preliminary row 17"
     basis: {sources: [delgado_2016]}
   - id: CC-08
     pathology_agent: chemical_coastal
@@ -644,7 +644,7 @@ rules:
     level: 3
     actions: [engineer_inspection, engineer_corrosion_evaluation]
     rationale: "Bars with visible section loss inside a wall, usually in a confining column or beam, call for an engineer even inland."
-    origin: "new in v0.2, from v0.1 row 4"
+    origin: "new, from preliminary row 4"
     basis: {sources: [aci_222r_19]}
 
   # hydraulic_climatic
@@ -655,7 +655,7 @@ rules:
     level: 1
     actions: [stop_water_source, repair_finish_after_cause_fixed, monitor_document]
     rationale: "Damp from a downspout or direct rain, with no loss of material, is a maintenance task."
-    origin: "v0.1 row 18"
+    origin: "preliminary row 18"
     basis: {sources: [aci_228_4_23]}
   - id: HC-02
     pathology_agent: hydraulic_climatic
@@ -664,7 +664,7 @@ rules:
     level: 2
     actions: [maestro_nonstructural, stop_water_source]
     rationale: "A leak from a tank or a pipe can soak a wall or slab for a long time, so a maestro de obra, with a plumber if needed, traces and repairs it."
-    origin: "new in v0.2"
+    origin: "new"
     basis: {sources: []}
   - id: HC-03
     pathology_agent: hydraulic_climatic
@@ -673,7 +673,7 @@ rules:
     level: 2
     actions: [maestro_nonstructural, stop_water_source]
     rationale: "A band at the base of a wall points to moisture from the ground, treated with drainage and finishes."
-    origin: "v0.1 row 17"
+    origin: "preliminary row 17"
     basis: {sources: [delgado_2016]}
   - id: HC-04
     pathology_agent: hydraulic_climatic
@@ -682,7 +682,7 @@ rules:
     level: 2
     actions: [maestro_nonstructural, stop_water_source, monitor_document]
     rationale: "A stain with no visible source needs someone to trace it. If it returns after the fix, it moves to an engineer."
-    origin: "new in v0.2"
+    origin: "new"
     basis: {sources: []}
 
 advisories:
