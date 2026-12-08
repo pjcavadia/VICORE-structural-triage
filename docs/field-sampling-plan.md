@@ -1,67 +1,76 @@
-# VICORE Field Workflow and Sampling Plan — v0.1 (draft)
+# VICORE field workflow and sampling plan, v0.2 (draft)
 
-> **Citation convention:** author–date citations refer to Section 6. Items marked **†** are the author's own proposal.
+> **Status: pre-launch plan.** No sampling has started. The photo and record counts below are targets, and the sample sizes are planning calculations with assumed inputs. Author and year citations refer to Section 8. Items marked **†** are the author's own proposal.
 
 ## 1. Field workflow
 
-Each case follows four steps †. They mirror the assessment sequence described in ACI 364.1R-19 (preliminary assessment, field observation and condition survey, evaluation and final report), adapted to rapid triage (ACI Committee 364, 2019).
+Each case follows four steps †. They mirror the sequence in ACI 364.1R-19 (preliminary assessment, field observation and condition survey, evaluation, report), adapted to rapid triage (ACI Committee 364, 2019).
 
 | Step | What happens | Output |
 |---|---|---|
-| 1. Visual survey (field) | Photos with the scale card, location of the element, questionnaire on material, exposure and progression | Calibrated images + field record |
-| 2. Evaluation and diagnosis (office) | A structural pathology expert diagnoses the case **without seeing the software's result** † | Expert label (cause, risk level) |
-| 3. Conclusion | The decision matrix gives cause, risk level and a neutral repair specification; it is compared with the expert label | Agreement / disagreement record |
-| 4. Applied alternative (selected cases) | 3–5 controlled repairs or strengthening works, designed and supervised by a licensed engineer, with the owner's informed consent † | Before/after documentation |
+| 1. Visual survey (field) | Photos with the scale card, location of the element, questions on the house and the symptom | Calibrated images and a record row |
+| 2. Evaluation (office) | A structural pathology expert labels the case without seeing the engine result † | Expert label: agents and level |
+| 3. Engine result | The rules return a level, agents and actions, which are compared with the expert label | Agreement record |
+| 4. Retrofit pilot (selected cases) | 3 to 5 repairs or strengthening works designed and supervised by a licensed engineer, with the owner's informed consent † | Before and after documentation |
 
-**Maestros de obra are co-researchers, not subjects †.** They help word the questionnaire in their own terms, take part in step 1 alongside the author, carry out the step 4 works under the engineer's supervision, and are credited in the dataset.
+Maestros de obra take part as co-researchers: they help word the questions, join step 1 and carry out step 4 under the engineer †. Record fields and consent are in [field-clinical-record.md](field-clinical-record.md).
 
-The expert diagnosis in step 2 serves twice: as a training label and as the reference for validation. Blind diagnosis prevents the software from biasing the expert †.
+## 2. What is sampled
 
-## 2. Hazard families to sample
+Cases are grouped by pathology agent and by typology, in line with [the matrix](triage-decision-matrix.md).
 
-| Family | Typical visible signs | Basis |
+| Agent | Typical visible signs | Basis |
 |---|---|---|
-| A. Seismic damage and settlement | Diagonal, X-shaped and stair-step cracks; displaced units | FEMA 306 (Applied Technology Council, 1998); BRE Digest 251 (Driscoll, 1995) |
-| B. Reinforcement corrosion: chlorides (coastal) and carbonation | Rust staining, cracking along bars, spalling, exposed bars | ACI 222R-19 (ACI Committee 222, 2019) |
-| C. Moisture and soluble salts in masonry | Efflorescence, damp patches, crumbling units and mortar at wall base | Delgado et al. (2016) |
+| Mechanical and geotechnical | Cracks with settlement, added load, walls retaining soil, concrete members | Driscoll (1995); USACE (1989) |
+| Seismic and unconfined | Diagonal, X-shaped and stair-step cracks, displaced units, missing confinement | Applied Technology Council (1998) |
+| Chemical and coastal | Rust stains, cracks along bars, spalling, exposed bars | ACI Committee 222 (2019) |
+| Hydraulic and climatic | Efflorescence, damp patches, crumbling units and mortar at the wall base | Delgado et al. (2016) |
 
-**Railway or traffic vibration is not sampled as a cause family.** Reviews of railway ground vibration find it is generally far too low to cause structural or cosmetic damage to buildings (Thompson et al., 2019). It stays as a context question in the questionnaire, so that cracks near tracks are diagnosed by their actual cause †.
+Typologies are confined masonry, unconfined masonry, reinforced concrete, and timber and nails. Railway or traffic vibration is not a sampling stratum: ground vibration from rail vehicles is generally far too low to cause structural or cosmetic damage (Thompson et al., 2019). It stays as context, so cracks near tracks are read by their own pattern †.
 
 ## 3. Sampling design
 
-**Sampling unit: the structural element in a house, not the photo.** Several photos of the same element are correlated. Training, validation and test sets are split **by house**, never by photo, so that no house appears in more than one set †. Testing on unseen structures is the relevant check: crack detectors lose performance on structures not seen in training (Koizumi et al., 2026).
+**Unit.** The unit is the element in a house, not the photo, because photos of one element are correlated. The data are split by house into a development set and a validation set that nobody touches until the blind validation in Q3, so that no house appears in both †. Detectors lose accuracy on structures unseen in training (Koizumi et al., 2026), which is why the split matters.
 
-**Stratification** (Cochran, 1977): strata are hazard family (A, B, C) × typology (confined masonry, unreinforced masonry, reinforced concrete). Each family is sampled in **at least three localities** to capture variation in materials, light and workmanship †.
+**Strata.** Cases are stratified by agent and typology (Cochran, 1977). Each stratum is sampled in at least three localities to capture variation in materials, light and workmanship †. The pilot municipality and the community partners are not yet confirmed.
 
-### 3.1 Validation sample (how many cases to judge the software)
+### 3.1 Validation sample
 
-The key safety metric is sensitivity for Red cases (the share of truly dangerous cases the software flags as Red). Following Buderer (1996), the number of positive cases needed is
+The main safety metric is sensitivity for serious cases. The positive class is defined as an expert label of Level 3 or 4 †, which is the group that needs an engineer; Level 4 alone will be reported separately with a wider interval. A critical false negative is a case the expert labels 3 or 4 and the engine labels 1 or 2. Following Buderer (1996), the number of positive cases for a target sensitivity Se and precision d is
 
-n = z² · Se · (1 − Se) / d²
+n = z² · Se · (1 − Se) / d²,
 
-where Se is the expected sensitivity, d the desired precision and z = 1.96 for 95 % confidence. Assumed values below are the author's planning choices †.
+with z = 1.96 for 95 % confidence. The targets below are the author's planning values †.
 
 | Target | Precision d | Cases needed |
 |---|---|---|
-| Sensitivity for Red = 0.95 | ± 0.05 | 73 Red cases |
-| Specificity = 0.85 | ± 0.05 | 196 non-Red cases |
-| Same targets | ± 0.07 | 38 Red / 100 non-Red |
+| Sensitivity 0.95 | ± 0.05 | 73 positive cases |
+| Specificity 0.85 | ± 0.05 | 196 negative cases |
+| Same targets | ± 0.07 | 38 positive, 100 negative |
 
-The total depends on the share of Red cases among inspected elements (prevalence). At 30 % prevalence, ±0.05 precision needs about **280 cases**; at 20 %, about **365** †. The Q1 target of 300+ pathology records is consistent with this range; field sampling will deliberately include damaged areas so that Red cases are not too rare †.
+The total depends on prevalence. At 30 % prevalence of positives and ± 0.05, about 280 cases are needed (196 divided by 0.7); at 20 %, about 365 (73 divided by 0.2). The target of 300 or more records is inside that range, and field sampling will deliberately include damaged houses so that positives are not rare †.
 
-### 3.2 Training data (how many images to teach the model)
+### 3.2 Photos for training the vision model
 
-There is no closed formula for training-set size. The plan uses a **learning curve**: train on growing subsets (e.g. 500, 1,000, 2,000, 3,000 images), fit performance against size, and stop adding data when the gain flattens. Learning curves of CNN classifiers typically follow an inverse power law, which allows the needed size to be predicted from small subsets (Cho et al., 2015). The 3,000-image target is a starting estimate to be checked against this curve †.
+No closed formula gives the number of training images. The plan uses a learning curve: train on growing subsets (for example 500, 1,000, 2,000 and 3,000 photos), fit performance against size and stop adding photos when the gain flattens. Learning curves of CNN classifiers tend to follow an inverse power law (Cho et al., 2015). That study used medical images, so its transfer to cracks is an assumption †. The target of 3,000 labelled photos is a starting estimate to be checked against the curve †. Two labellers will mark a subset of photos, and their agreement will be reported †.
 
-## 4. Repair specifications without brands
+## 4. Repair specifications
 
-Repairs are specified by **performance class**, never by product. For concrete repair mortars, EN 1504-3 defines compressive strength classes R1 to R4 (R4 ≥ 45 MPa, R3 ≥ 25 MPa, R2 ≥ 15 MPa, R1 ≥ 10 MPa) together with adhesive bond requirements, and points to standard test methods such as EN 12190 for compressive strength (CEN, 2005). A VICORE specification therefore reads, for example: "cement-based repair mortar, class R3 or R4 per EN 1504-3, chloride content and bond as required for structural repair" †. Which class applies is decided by the supervising engineer.
+Repairs are specified by performance class and never by brand. For repair mortars, EN 1504-3 defines classes R1 to R4 with minimum compressive strengths of 10, 15, 25 and 45 MPa, plus adhesive bond requirements (CEN, 2005). The supervising engineer chooses the class †.
 
-## 5. Ethics in the field †
+## 5. Ethics
 
-Written informed consent from owners; no faces, house numbers or GPS in shared data; a Red result in the field triggers an immediate referral to the local risk management office regardless of the study.
+Written informed consent comes first; shared data carry no faces, house numbers or location. A Level 4 finding in the field leads to an immediate referral to the local risk-management office, whatever the study design. Whether an ethics committee has to approve the protocol is to be confirmed †.
 
-## 6. References
+## 6. Limits
+
+The sample comes from houses whose owners agree to a visit. Prevalence of serious cases is unknown until the first visits, so the totals above may change. The width bands are tested only in the blind validation.
+
+## 7. Timeline
+
+Q1 (June to August 2027): protocol, consent form, card tests, first visits. Q2 (September to November 2027): model v0.1 and closed app. Q3 (December 2027 to February 2028): blind validation and retrofit pilots. Q4 (March to May 2028): public release.
+
+## 8. References
 
 - ACI Committee 222. (2019). *Guide to Protection of Reinforcing Steel in Concrete against Corrosion* (ACI 222R-19). American Concrete Institute. https://www.concrete.org/publications/internationalconcreteabstractsportal/m/details/id/51716841
 - ACI Committee 364. (2019). *Guide for Assessment of Concrete Structures before Rehabilitation* (ACI 364.1R-19). American Concrete Institute. https://www.concrete.org/publications/internationalconcreteabstractsportal/m/details/id/51716822
@@ -74,3 +83,4 @@ Written informed consent from owners; no faces, house numbers or GPS in shared d
 - Driscoll, R. (1995). *Assessment of Damage in Low-Rise Buildings, with Particular Reference to Progressive Foundation Movement* (BRE Digest 251, rev. ed.). Building Research Establishment. https://bregroup.com/store/bookshop/assessment-of-damage-in-low-rise-buildings-progressive-foundation-movement-revised-1995-dg-251
 - Koizumi, K., Murata, Y., Sakurai, A., Okada, Y., & Wakahara, T. (2026). Evaluation of training data selection strategies for automated concrete surface crack detection. *Artificial Intelligence and Data Science*, 7(2), 246–253. https://www.jstage.jst.go.jp/article/jsceiii/7/2/7_246/_article/-char/en
 - Thompson, D. J., Kouroussis, G., & Ntotsios, E. (2019). Modelling, simulation and evaluation of ground vibration caused by rail vehicles. *Vehicle System Dynamics*, 57(7), 936–983. https://doi.org/10.1080/00423114.2019.1602274
+- U.S. Army Corps of Engineers. (1989). *Retaining and flood walls* (EM 1110-2-2502). Department of the Army. https://apps.dtic.mil/sti/pdfs/ADA402907.pdf
