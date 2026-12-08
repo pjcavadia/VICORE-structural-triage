@@ -74,7 +74,7 @@ Both layers run on the phone, and the app is planned to work with no connection 
 
 | Component | Today | Planned |
 |---|---|---|
-| Rules, matrix v0.2 | Draft, no expert review yet | Expert review in Q1 |
+| Rules, matrix v0.1 | Draft, no expert review yet | Expert review in Q1 |
 | Scale card | File available, not tested in the field | Print and field tests in Q1 |
 | Vision model | Not trained | Quantized v0.1 in Q2 |
 | Android app | Not built | Closed offline version in Q2; public v1.0 in Q4 |
