@@ -31,13 +31,13 @@ The reasoning behind each rule is in [`docs/triage-decision-matrix.md`](../docs/
   level: 3
   actions: [engineer_retaining_check, stop_water_source]
   rationale: "..."
-  origin: "new in v0.2"
+  origin: "new"
   basis: {sources: [usace_1989], note: "..."}
 ```
 
 - `if` lists conditions that must all hold. A condition holds when the value of that variable is one of the values listed. For a multiple-choice question, one chosen value is enough.
 - `if_any`, when present, adds one more requirement: at least one of its entries must hold. An entry can name several variables, and then all of them must hold together.
-- `origin` says whether the rule comes from a row of the v0.1 table or is new in v0.2.
+- `origin` says whether the rule comes from a row of the preliminary table or is new.
 - `basis.sources` names published support for the reasoning, using the keys under `references` in `profile.yaml`. An empty list means no published support is known. Either way, the level itself is the author's proposal and is open to review.
 - Global rules (`G-`) have `scope: global` and `pathology_agent: null`. They apply to every symptom.
 
