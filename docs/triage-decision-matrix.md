@@ -1,14 +1,14 @@
-# VICORE Triage Decision Matrix, v0.2 (draft)
+# VICORE Triage Decision Matrix, v0.1 (draft)
 
 > **Status: pre-launch, unreviewed proposal.** VICORE has no active users and no validated results yet. Every level and threshold below is the author's proposal and has not been checked in the field. The matrix will go to structural pathology experts for review and to the blind validation planned for Q3 of the fellowship year (December 2027 to February 2028). Do not use it as the sole basis for a safety decision.
 >
 > **Citation convention.** Author and year citations refer to Section 12. Items marked **†** are the author's own proposal, with no external source. The rules themselves live in [`rules/co-nsr10/matrix.yaml`](../rules/co-nsr10/matrix.yaml); the tables in Section 6 are generated from that file.
 
-## 1. Purpose and changes since v0.1
+## 1. Purpose and changes since the preliminary table
 
 The matrix turns a photo, a crack width and a few quick questions into one of four levels of action. Crack evaluation needs both the mark and its cause: cracks may affect appearance only or may point to structural distress or lack of durability, and a lasting repair has to address the cause (ACI Committee 224, 2007). The questions exist to supply that cause †.
 
-Version 0.1 had three colours and 18 table rows. Version 0.2 replaces them with four levels, four pathology agents and 37 rules that a program can read. The main changes:
+The preliminary table had three colours and 18 table rows. This version replaces them with four levels, four pathology agents and 37 rules that a program can read. The main changes:
 
 - Level 4 (leave the house) is separate from Level 3 (engineer must inspect).
 - The 18 rows became rules with identifiers, a stated reason and a trace to their origin. Section 7 maps each old row to its rules and lists where the new rules differ.
@@ -35,7 +35,7 @@ At Level 4 the family evacuates first. Shoring is done only by qualified personn
 |---|---|---|
 | G-01 | Any immediate danger sign (X-shaped cracks, crushed or bent bars, leaning or sagging, falling pieces, cracks in tie-columns or shifted units) gives Level 4 whatever the width | List to be checked against ATC-20-1 and FEMA 306 in expert review (Applied Technology Council, 1998, 2005) |
 | G-02 | A mark whose width could not be measured gives at least Level 3, so a missing or unreadable card never lowers the result | Author's proposal † |
-| M-01 | A new or growing mark raises the level by one step, up to Level 4 | Author's proposal †, carried over from v0.1 |
+| M-01 | A new or growing mark raises the level by one step, up to Level 4 | Author's proposal †, carried over from the preliminary table |
 | G-03 | Three or more storeys gives at least Level 3, because the matrix is calibrated for one and two storey houses | Scope of NSR-10 Title E (AIS, 2010) |
 | G-04 | A wall that bulges or has opened a gap gives at least Level 3 | Author's proposal † |
 | CC-03 | A crack that follows a bar line is judged as a corrosion sign, not by its width. Surface width at service load is not clearly correlated with corrosion (ACI 318-08 Commentary R10.6.4, as cited in ASCC, 2011) | ASCC (2011) |
@@ -145,9 +145,9 @@ Levels are the author's proposals †. The Basis column shows the sources behind
 
 Combination: the highest level among the matched rules wins. If no rule matches, the case gets Level 3 with a `coverage_gap` flag, so the engine never answers "safe" by default. M-01 is applied last. ADV-01 adds an advisory without changing the level: even without damage, a load-bearing wall without a complete confining frame should be evaluated once by an engineer. Whether such a house should default to Level 3 is open question 3.
 
-## 7. Crosswalk from v0.1
+## 7. Crosswalk from the preliminary table
 
-| v0.1 row | Rules in v0.2 |
+| Preliminary row | Rules in v0.1 |
 |---|---|
 | 1. RC column, fine surface cracks | MG-05 |
 | 2. RC column, 0.2 to 1.0 mm along a bar | MG-06, CC-02, CC-03 |
@@ -168,14 +168,14 @@ Combination: the highest level among the matched rules wins. If no rule matches,
 | 17. Masonry, damp band at the wall base | HC-03, CC-07 |
 | 18. Damp or efflorescence without a crack | HC-01, CC-06, plus HC-02, HC-04, CC-04 |
 
-Where v0.2 differs from v0.1:
+Where this version differs from the preliminary table:
 
-- **SU-02.** A fissure in a load-bearing wall with an incomplete frame is Level 2, while v0.1 row 14 gave Yellow. The reasoning is that a surface mark alone does not justify an engineer's visit, and ADV-01 still asks for one confinement evaluation.
-- **Row 10.** v0.2 asks about section loss. Exposed bars with surface rust and no sagging give Level 3 through CC-02, not the old Red. Thin or flaking bars give Level 4 through CC-01.
+- **SU-02.** A fissure in a load-bearing wall with an incomplete frame is Level 2, while preliminary row 14 gave Yellow. The reasoning is that a surface mark alone does not justify an engineer's visit, and ADV-01 still asks for one confinement evaluation.
+- **Row 10.** This version asks about section loss. Exposed bars with surface rust and no sagging give Level 3 through CC-02, not the old Red. Thin or flaking bars give Level 4 through CC-01.
 - **Row 13.** A crack of 3 mm or more in a divisory wall gives Level 3 through SU-06 unless G-01 or MG-02 applies.
-- **Row 15.** A crack of 1 to 3 mm in an incomplete-frame wall with no junction or movement gets Level 3 through SU-07. v0.1 left that case uncovered.
-- **Terminology.** v0.1 "unreinforced masonry" corresponds to v0.2 "incomplete frame", which also includes partial confinement.
-- **Row 17.** The v0.1 green result becomes Level 2 through HC-03.
+- **Row 15.** A crack of 1 to 3 mm in an incomplete-frame wall with no junction or movement gets Level 3 through SU-07. The preliminary table left that case uncovered.
+- **Terminology.** The preliminary "unreinforced masonry" corresponds to "incomplete frame" here, which also includes partial confinement.
+- **Row 17.** The preliminary green result becomes Level 2 through HC-03.
 
 ## 8. Decision flow
 
