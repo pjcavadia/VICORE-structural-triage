@@ -1,0 +1,749 @@
+# VICORE triage matrix, country module CO-NSR10, v0.2-draft
+#
+# Status: modular base for the first expert review (planned for Q1 of the fellowship year).
+# VICORE is pre-launch: no released app, no trained model, no field data, 0 active users.
+# Every level and threshold below is the author's proposal and has not been validated.
+# The sources listed under `basis` support the reasoning or the action; none of them
+# validates a level. Do not use this file as the sole basis for a safety decision.
+# License: MIT (see LICENSE in the repository root).
+#
+# Spanish texts (text_es, es) are drafts. They will be co-designed with maestros de obra
+# and families in Q1 before any app uses them.
+#
+# Layout
+#   Layer 1 gives a visual_symptom (and, for fissure and crack, a width in mm).
+#   Layer 2 asks the context questions, finds the pathology agents involved and returns
+#   one of four levels. Country-specific numbers live in profile.yaml, not here.
+#
+# Reading a rule
+#   if       every key must match; a key matches when the case value is in the list.
+#            For a question of type multi, it matches when at least one chosen value is in the list.
+#   if_any   optional; at least one of the listed conditions must also match.
+#   level    1 to 4. The final level is the highest level among matching rules, before modifiers.
+#   basis    sources: published support for the reasoning (keys in profile.yaml).
+#            An empty list means no published support is known; the rule is the author's proposal.
+# Variables a condition can read: visual_symptom, width_band, every question id, and the
+# derived value confinement. A question that does not apply reads as not_applicable.
+
+schema_version: "0.2"
+country_profile: CO-NSR10
+profile_file: profile.yaml
+status: draft
+review_status: pending_expert_review_Q1
+
+levels:
+  1:
+    name_en: "Minor repair at home"
+    name_es: "Reparación menor segura en casa"
+    who_acts: family
+    v01_equivalent: "green, family acts"
+    atc20_analogy: INSPECTED
+  2:
+    name_en: "Job for a maestro de obra"
+    name_es: "Trabajo para un maestro de obra"
+    who_acts: maestro_de_obra
+    v01_equivalent: "green, maestro de obra acts"
+    atc20_analogy: INSPECTED
+  3:
+    name_en: "Structural-engineer inspection required"
+    name_es: "Inspección obligatoria de un ingeniero estructural"
+    who_acts: structural_engineer
+    v01_equivalent: yellow
+    atc20_analogy: RESTRICTED USE
+  4:
+    name_en: "Evacuate now; shoring only by qualified personnel"
+    name_es: "Evacuar ya; el apuntalamiento solo lo hace personal calificado"
+    who_acts: evacuate_then_structural_engineer
+    v01_equivalent: red
+    atc20_analogy: UNSAFE
+
+visual_symptoms:
+  fissure:
+    layer: 1
+    measured: width_mm
+    en: "A fine mark in the finish or surface (plaster, paint): shrinkage or settling of the finish, with no sign of going through the element."
+    es: "Una marca fina en el acabado o la superficie (pañete, pintura): retracción o asentamiento del acabado, sin señal de atravesar el elemento."
+  crack:
+    layer: 1
+    measured: width_mm
+    en: "A deeper opening that may go through the thickness of the element, often diagonal, stair-stepped or running along joints."
+    es: "Una abertura más profunda que puede atravesar el espesor del elemento, a menudo diagonal, escalonada o a lo largo de las juntas."
+  damp_salt:
+    layer: 1
+    measured: null
+    en: "Damp stains, discolouration, white salt deposits, blistering paint, or tiles and skirting that lift."
+    es: "Manchas de humedad, cambios de color, sales blancas, pintura ampollada, o enchape y guardaescoba que se despegan."
+  rust_spalling:
+    layer: 1
+    measured: null
+    en: "Rust stains, concrete cover that has chipped or fallen off, or steel bars that show."
+    es: "Manchas de óxido, recubrimiento de concreto desprendido o varillas de acero a la vista."
+
+pathology_agents:
+  mechanical_geotechnical:
+    en: "Loads and ground: a wall that retains higher soil or fill, differential settlement, added weight, and bending or shear in concrete members."
+    es: "Cargas y suelo: un muro que contiene tierra o relleno más alto, asentamiento diferencial, peso agregado, y flexión o cortante en elementos de concreto."
+  seismic_unconfined:
+    en: "Earthquake-type damage and missing confinement: masonry panels, columns, and the presence or absence of columnetas and tie-beams."
+    es: "Daño de tipo sísmico y falta de confinamiento: paños de mampostería, columnas, y presencia o ausencia de columnetas y vigas de amarre."
+  chemical_coastal:
+    en: "Corrosion and salts: chlorides from sea spray, carbonation, efflorescence and loss of material."
+    es: "Corrosión y sales: cloruros del ambiente marino, carbonatación, eflorescencia y pérdida de material."
+  hydraulic_climatic:
+    en: "Water from outside the structure: leaks under tanks, broken downspouts, rain on the wall, and rising damp without loss of material."
+    es: "Agua ajena a la estructura: fugas bajo tanques, bajantes rotas, lluvia sobre el muro y humedad ascendente sin pérdida de material."
+
+# Questions are asked in this order. A question with applies_if is skipped when the condition fails.
+# "I do not know" is resolved to unknown_resolves_to. A question with safety_critical: true cannot
+# be skipped in the app, and its unknown value is always the cautious reading.
+context_questions:
+  - id: q_immediate_signs
+    type: multi
+    safety_critical: true
+    text_en: "Do you see any of these right now?"
+    text_es: "¿Ve alguna de estas señales en este momento?"
+    options:
+      - {value: x_cracks, en: "Cracks that form an X", es: "Grietas en forma de X"}
+      - {value: crushed_or_bent, en: "Crushed or crumbling concrete or brick, or bent steel bars", es: "Concreto o ladrillo aplastado o desmoronado, o varillas dobladas"}
+      - {value: leaning_or_sagging, en: "A wall or column leaning, or a floor or roof sagging", es: "Un muro o una columna inclinados, o una placa o cubierta hundida"}
+      - {value: falling_pieces, en: "Pieces falling off", es: "Se están cayendo pedazos"}
+      - {value: tiecolumn_cracks_or_shifted_units, en: "Cracks that run into the concrete columns, or bricks or blocks shifted out of place", es: "Grietas que entran en las columnetas, o ladrillos o bloques corridos de su sitio"}
+      - {value: none, en: "None of these", es: "Ninguna de estas"}
+  - id: q_element
+    type: single
+    safety_critical: true
+    text_en: "Which part of the house is affected?"
+    text_es: "¿Qué parte de la casa está afectada?"
+    unknown_resolves_to: wall_load_bearing
+    options:
+      - {value: wall_load_bearing, en: "A wall that holds up a slab or roof", es: "Un muro que carga una placa o la cubierta"}
+      - {value: wall_divisory, en: "A wall that only divides rooms", es: "Un muro que solo divide espacios"}
+      - {value: column, en: "A column", es: "Una columna"}
+      - {value: beam, en: "A beam", es: "Una viga"}
+      - {value: slab, en: "A floor slab or roof slab", es: "Una placa de entrepiso o de cubierta"}
+      - {value: timber_structure, en: "Wooden posts, planks or frame", es: "Estructura de madera: postes, tablas o armazón"}
+      - {value: unknown, en: "I do not know", es: "No sé"}
+  - id: q_storeys
+    type: single
+    safety_critical: false
+    text_en: "How many storeys does the house have?"
+    text_es: "¿Cuántos pisos tiene la casa?"
+    options:
+      - {value: one, en: "One", es: "Uno"}
+      - {value: two, en: "Two", es: "Dos"}
+      - {value: three_or_more, en: "Three or more", es: "Tres o más"}
+  - id: q_columns
+    type: single
+    safety_critical: true
+    applies_if: {q_element: [wall_load_bearing, wall_divisory]}
+    text_en: "Are there concrete columns (columnetas) at every corner and at the ends of the walls, no more than about 4 m apart?"
+    text_es: "¿Hay columnetas de concreto en cada esquina y en los extremos de los muros, a no más de 4 m una de otra?"
+    design_note: "4 m is the outer spacing cap in NSR-10 E.4.3.3. The clause sets stricter limits as well, and a photo plus a few questions cannot check them."
+    unknown_resolves_to: none
+    options:
+      - {value: all, en: "Yes, everywhere", es: "Sí, en todos los puntos"}
+      - {value: some, en: "In some places", es: "En algunos puntos"}
+      - {value: none, en: "No", es: "No"}
+      - {value: unknown, en: "I do not know", es: "No sé"}
+  - id: q_tiebeam
+    type: single
+    safety_critical: true
+    applies_if: {q_element: [wall_load_bearing, wall_divisory]}
+    text_en: "Is there a continuous concrete beam on top of the walls, under the roof or slab, and at the level of each slab?"
+    text_es: "¿Hay una viga de concreto continua encima de los muros, bajo la cubierta o la placa, y al nivel de cada placa?"
+    unknown_resolves_to: none
+    options:
+      - {value: continuous, en: "Yes, all around", es: "Sí, en todo el contorno"}
+      - {value: partial, en: "Only in part", es: "Solo en una parte"}
+      - {value: none, en: "No", es: "No"}
+      - {value: unknown, en: "I do not know", es: "No sé"}
+  - id: q_soil_behind
+    type: single
+    safety_critical: true
+    applies_if: {q_element: [wall_load_bearing, wall_divisory]}
+    text_en: "On the other side of this wall, is there soil, fill or another lot higher than your floor?"
+    text_es: "Al otro lado de este muro, ¿hay tierra, relleno u otro lote más alto que su piso?"
+    unknown_resolves_to: above_waist
+    options:
+      - {value: none, en: "No", es: "No"}
+      - {value: up_to_waist, en: "Yes, up to about waist height", es: "Sí, hasta más o menos la cintura"}
+      - {value: above_waist, en: "Yes, higher than waist height", es: "Sí, más alto que la cintura"}
+      - {value: unknown, en: "I do not know", es: "No sé"}
+  - id: q_wall_movement
+    type: single
+    safety_critical: true
+    applies_if: {q_element: [wall_load_bearing, wall_divisory]}
+    text_en: "Does the wall bulge outward, or is there a gap between the wall and the floor, the roof or a column?"
+    text_es: "¿El muro se abomba hacia afuera, o hay una separación entre el muro y el piso, la cubierta o una columna?"
+    unknown_resolves_to: seen
+    options:
+      - {value: none_seen, en: "No", es: "No"}
+      - {value: seen, en: "Yes", es: "Sí"}
+      - {value: unknown, en: "I do not know", es: "No sé"}
+  - id: q_pattern
+    type: single
+    safety_critical: true
+    applies_if: {visual_symptom: [fissure, crack]}
+    text_en: "What does the line look like?"
+    text_es: "¿Cómo se ve la línea?"
+    unknown_resolves_to: diagonal
+    options:
+      - {value: vertical, en: "Vertical", es: "Vertical"}
+      - {value: horizontal, en: "Horizontal", es: "Horizontal"}
+      - {value: diagonal, en: "Diagonal", es: "Diagonal"}
+      - {value: stair_step, en: "Steps along the mortar joints", es: "En escalera, siguiendo las juntas"}
+      - {value: map_or_craze, en: "A fine web or map of lines", es: "Una red fina de líneas"}
+      - {value: along_bar, en: "A line with rust stains that follows a steel bar", es: "Una línea con manchas de óxido que sigue una varilla"}
+      - {value: at_opening_corner, en: "Starting at the corner of a door or window", es: "Sale de la esquina de una puerta o ventana"}
+      - {value: at_wall_junction, en: "Where two walls meet, or at a wall corner", es: "Donde se encuentran dos muros, o en la esquina de un muro"}
+      - {value: at_beam_column_joint, en: "At the joint between a beam and a column", es: "En la unión de una viga con una columna"}
+      - {value: unknown, en: "I do not know", es: "No sé"}
+  - id: q_progression
+    type: single
+    safety_critical: false
+    text_en: "Is it new, or has it grown since you first noticed it?"
+    text_es: "¿Es nueva, o ha crecido desde que la notó?"
+    design_note: "Unknown resolves to the neutral value because one visit cannot show progression. The monitoring action is what detects it. Reviewers decide whether this should be cautious instead."
+    unknown_resolves_to: stable
+    options:
+      - {value: new_or_growing, en: "New, or it has grown", es: "Es nueva o ha crecido"}
+      - {value: stable, en: "It has not changed that I know of", es: "No ha cambiado, hasta donde sé"}
+      - {value: unknown, en: "I do not know", es: "No sé"}
+  - id: q_settlement_signs
+    type: single
+    safety_critical: false
+    applies_if: {visual_symptom: [fissure, crack]}
+    text_en: "Do doors or windows jam, do floors slope, or are there gaps between the walls and the floor?"
+    text_es: "¿Se atascan puertas o ventanas, hay pisos inclinados, o hay separaciones entre los muros y el piso?"
+    unknown_resolves_to: none_seen
+    options:
+      - {value: none_seen, en: "No", es: "No"}
+      - {value: seen, en: "Yes", es: "Sí"}
+      - {value: unknown, en: "I do not know", es: "No sé"}
+  - id: q_load_added
+    type: single
+    safety_critical: false
+    applies_if: {visual_symptom: [fissure, crack]}
+    text_en: "Since the house was built, was a floor added, a water tank placed on the roof, or heavy material stored here?"
+    text_es: "Desde que se construyó la casa, ¿se agregó un piso, se puso un tanque de agua en la cubierta o se almacena material pesado aquí?"
+    unknown_resolves_to: none
+    options:
+      - {value: none, en: "No", es: "No"}
+      - {value: extra_storey, en: "A floor was added", es: "Se agregó un piso"}
+      - {value: roof_tank, en: "A water tank on the roof", es: "Hay un tanque de agua en la cubierta"}
+      - {value: heavy_storage, en: "Heavy material is stored here", es: "Se almacena material pesado aquí"}
+      - {value: unknown, en: "I do not know", es: "No sé"}
+  - id: q_water_source
+    type: single
+    safety_critical: false
+    applies_if: {visual_symptom: [damp_salt]}
+    text_en: "Is there a possible water source above or beside the stain?"
+    text_es: "¿Hay una posible fuente de agua encima o al lado de la mancha?"
+    unknown_resolves_to: none_found
+    options:
+      - {value: tank_or_pipe, en: "A water tank or a pipe", es: "Un tanque de agua o una tubería"}
+      - {value: downspout_or_roof_edge, en: "A downspout, gutter or roof edge", es: "Una bajante, canal o borde de cubierta"}
+      - {value: rain_on_wall, en: "Rain hits this wall directly", es: "La lluvia golpea este muro directamente"}
+      - {value: ground_moisture, en: "The ground next to or under the wall stays wet", es: "El suelo junto al muro o debajo de él se mantiene húmedo"}
+      - {value: none_found, en: "None that I can find", es: "Ninguna que yo encuentre"}
+      - {value: unknown, en: "I do not know", es: "No sé"}
+  - id: q_damp_pattern
+    type: single
+    safety_critical: false
+    applies_if: {visual_symptom: [damp_salt]}
+    text_en: "Where is the stain?"
+    text_es: "¿Dónde está la mancha?"
+    unknown_resolves_to: scattered
+    options:
+      - {value: base_band, en: "A band along the bottom of the wall", es: "Una franja en la parte baja del muro"}
+      - {value: upper_wall_or_ceiling, en: "Higher up, near the ceiling or under the roof", es: "Más arriba, cerca del techo o bajo la cubierta"}
+      - {value: around_pipe_or_tank, en: "Around a pipe or a tank", es: "Alrededor de una tubería o un tanque"}
+      - {value: scattered, en: "Scattered or I cannot tell", es: "Dispersa o no sé decir"}
+  - id: q_material_loss
+    type: single
+    safety_critical: true
+    applies_if: {visual_symptom: [damp_salt], q_element: [wall_load_bearing, wall_divisory]}
+    text_en: "At the stain, are bricks, blocks or mortar crumbling?"
+    text_es: "En la mancha, ¿se desmoronan los ladrillos, bloques o el mortero?"
+    unknown_resolves_to: seen
+    options:
+      - {value: none_seen, en: "No", es: "No"}
+      - {value: seen, en: "Yes", es: "Sí"}
+      - {value: unknown, en: "I do not know", es: "No sé"}
+  - id: q_rebar
+    type: single
+    safety_critical: true
+    applies_if: {visual_symptom: [rust_spalling]}
+    text_en: "Can you see steel bars?"
+    text_es: "¿Se ven varillas de acero?"
+    unknown_resolves_to: visible_thin_or_flaking
+    options:
+      - {value: stains_only, en: "No, only rust stains or small chips", es: "No, solo manchas de óxido o pequeños desprendimientos"}
+      - {value: visible_surface_rust, en: "Yes, with surface rust", es: "Sí, con óxido superficial"}
+      - {value: visible_thin_or_flaking, en: "Yes, and they look thinner or are flaking", es: "Sí, y se ven más delgadas o se descascaran"}
+      - {value: unknown, en: "I do not know", es: "No sé"}
+  - id: q_coast
+    type: single
+    safety_critical: true
+    text_en: "Does sea spray or salty wind reach the house?"
+    text_es: "¿Llegan a la casa la brisa salada o el rocío del mar?"
+    unknown_resolves_to: coastal
+    options:
+      - {value: coastal, en: "Yes", es: "Sí"}
+      - {value: inland, en: "No", es: "No"}
+      - {value: unknown, en: "I do not know", es: "No sé"}
+
+derived:
+  confinement:
+    summary: "complete when columns are present everywhere and the beam is continuous; otherwise incomplete"
+    applies_if: {q_element: [wall_load_bearing, wall_divisory]}
+    complete_if: {q_columns: [all], q_tiebeam: [continuous]}
+  width_band:
+    summary: "band of the measured width, using the edges in profile.yaml (B1 lowest, B4 widest); unmeasured when the card was not detected"
+
+# Applied in order, before the rules. When a label and an answer disagree, the engine takes the more serious reading.
+normalisation:
+  - id: N-01
+    summary: "A fissure with a structural pattern is treated as a crack"
+    if: {visual_symptom: [fissure], q_pattern: [diagonal, stair_step, at_opening_corner, at_wall_junction, at_beam_column_joint]}
+    set: {visual_symptom: crack}
+    basis: {sources: []}
+  - id: N-02
+    summary: "A fissure measured at 1.0 mm or more is treated as a crack"
+    if: {visual_symptom: [fissure], width_band: [B3, B4]}
+    set: {visual_symptom: crack}
+    note: "The 1 mm limit between fissure and crack is a guide from the literature, not a hard rule. It is known here only through a secondary citation."
+    basis: {sources: [callejas_2018]}
+
+# Applied after the rules.
+modifiers:
+  - id: M-01
+    summary: "A new or growing mark raises the level by one step, up to Level 4"
+    if: {q_progression: [new_or_growing]}
+    raise_level: 1
+    cap: 4
+    origin: "v0.1 section 3, rule 3"
+
+rules:
+  # Global safety rules: they apply to any symptom.
+  - id: G-01
+    scope: global
+    pathology_agent: null
+    summary: "Any immediate danger sign reported"
+    if: {q_immediate_signs: [x_cracks, crushed_or_bent, leaning_or_sagging, falling_pieces, tiecolumn_cracks_or_shifted_units]}
+    level: 4
+    actions: [evacuate_and_call, shoring_qualified_only, engineer_decides]
+    rationale: "Signs of possible loss of capacity or instability override every other rule."
+    origin: "v0.1 section 3 rule 1, and row 13 for the last option"
+    basis: {sources: [atc20_1, fema306], note: "The list is to be checked against ATC-20-1 and FEMA 306 during expert review."}
+  - id: G-02
+    scope: global
+    pathology_agent: null
+    summary: "Width could not be measured (card not detected after a retake)"
+    if: {visual_symptom: [fissure, crack], width_band: [unmeasured]}
+    level: 3
+    actions: [engineer_inspection]
+    rationale: "Without a measured width the engine cannot place the mark in a band, so it takes the cautious side."
+    origin: "v0.1 section 3 rule 2 and decision flow"
+    basis: {sources: []}
+  - id: G-03
+    scope: global
+    pathology_agent: null
+    summary: "House has three or more storeys"
+    if: {q_storeys: [three_or_more]}
+    level: 3
+    actions: [engineer_inspection, limited_coverage_notice]
+    rationale: "The rules were written for one- and two-storey houses, the range Title E of NSR-10 deals with; beyond it the result stays cautious."
+    origin: "new in v0.2"
+    basis: {sources: [nsr10_title_e]}
+  - id: G-04
+    scope: global
+    pathology_agent: null
+    summary: "Wall bulges, or has a gap at its edges"
+    if: {q_wall_movement: [seen]}
+    level: 3
+    actions: [engineer_inspection]
+    rationale: "A bulge or a gap at the edges means the wall has moved relative to its supports."
+    origin: "new in v0.2"
+    basis: {sources: []}
+
+  # mechanical_geotechnical
+  - id: MG-01
+    pathology_agent: mechanical_geotechnical
+    summary: "Wall retaining soil or fill higher than the floor: any symptom"
+    if: {q_element: [wall_load_bearing, wall_divisory], q_soil_behind: [up_to_waist, above_waist]}
+    level: 3
+    actions: [engineer_retaining_check, stop_water_source]
+    rationale: "Soil or fill higher than the floor pushes on the wall, and wet soil adds water pressure. A masonry wall that only divides rooms is not normally designed for that load. Damp, fissures or cracks on such a wall are read as load signs, never as a finish problem."
+    origin: "new in v0.2"
+    basis: {sources: [usace_1989], note: "The source gives earth plus water pressure on retaining walls. Applying it to masonry walls that were not designed for it is the author's hypothesis."}
+  - id: MG-02
+    pathology_agent: mechanical_geotechnical
+    summary: "Wall retaining soil and moving, cracked horizontally or cracked wide"
+    if: {q_element: [wall_load_bearing, wall_divisory], q_soil_behind: [up_to_waist, above_waist]}
+    if_any:
+      - {q_wall_movement: [seen]}
+      - {q_pattern: [horizontal]}
+      - {visual_symptom: [crack], width_band: [B3, B4]}
+    level: 4
+    actions: [evacuate_and_call, shoring_qualified_only, engineer_decides]
+    rationale: "A retaining wall that moves, cracks horizontally or opens wide may be near its limit, and the load grows quickly with the height of retained soil."
+    origin: "new in v0.2"
+    basis: {sources: [usace_1989], note: "The thresholds are the author's hypothesis."}
+  - id: MG-03
+    pathology_agent: mechanical_geotechnical
+    summary: "Fissure or crack together with signs of settlement"
+    if: {visual_symptom: [fissure, crack], q_settlement_signs: [seen]}
+    level: 3
+    actions: [engineer_inspection, monitor_document]
+    rationale: "Cracks with jamming doors, sloping floors or gaps at the base point to foundation movement, which needs monitoring and an engineer's assessment."
+    origin: "new in v0.2"
+    basis: {sources: [driscoll_1995]}
+  - id: MG-04
+    pathology_agent: mechanical_geotechnical
+    summary: "Fissure or crack on a structural element after weight was added"
+    if: {visual_symptom: [fissure, crack], q_load_added: [extra_storey, roof_tank, heavy_storage], q_element: [wall_load_bearing, column, beam, slab]}
+    level: 3
+    actions: [engineer_inspection]
+    rationale: "An added floor, a roof tank or heavy storage loads walls and foundations that were not designed for it."
+    origin: "new in v0.2"
+    basis: {sources: []}
+  - id: MG-05
+    pathology_agent: mechanical_geotechnical
+    summary: "Column, beam or slab: fine vertical or map-like mark below the first band edge"
+    if: {visual_symptom: [fissure, crack], q_element: [column, beam, slab], width_band: [B1], q_pattern: [vertical, map_or_craze]}
+    level: 1
+    actions: [monitor_document]
+    rationale: "A fine vertical or map-like mark with no other sign sits below the guide values for crack width in most exposures. It is documented and watched."
+    origin: "v0.1 rows 1, 5 and 8"
+    basis: {sources: [aci_224r_01, aci_224_1r_07]}
+  - id: MG-06
+    pathology_agent: mechanical_geotechnical
+    summary: "Column, beam or slab: mark at or above the first band edge (0.2 mm; 0.15 mm in sea spray)"
+    if: {visual_symptom: [fissure, crack], q_element: [column, beam, slab], width_band: [B2, B3, B4]}
+    level: 3
+    actions: [engineer_inspection]
+    rationale: "A mark at or above the first band edge in a column, beam or slab can affect durability or capacity. An engineer assesses cause and capacity before any repair."
+    origin: "v0.1 rows 2, 6 and 9; the cases those rows do not list are the author's extension"
+    basis: {sources: [aci_364_1r_19, aci_228_4_23]}
+  - id: MG-07
+    pathology_agent: mechanical_geotechnical
+    summary: "Beam: fine diagonal crack"
+    if: {visual_symptom: [fissure, crack], q_element: [beam], width_band: [B1], q_pattern: [diagonal]}
+    level: 3
+    actions: [engineer_inspection]
+    rationale: "A diagonal crack in a beam may be shear cracking, even when it is fine."
+    origin: "v0.1 row 7, extended below 0.2 mm"
+    basis: {sources: [aci_364_1r_19]}
+  - id: MG-08
+    pathology_agent: mechanical_geotechnical
+    summary: "Beam: diagonal crack of 1.0 mm or more"
+    if: {visual_symptom: [fissure, crack], q_element: [beam], width_band: [B3, B4], q_pattern: [diagonal]}
+    level: 4
+    actions: [evacuate_and_call, shoring_qualified_only, engineer_decides]
+    rationale: "A wide diagonal crack in a beam may be a shear failure in progress."
+    origin: "v0.1 row 7"
+    basis: {sources: [aci_364_1r_19]}
+
+  # seismic_unconfined
+  - id: SU-01
+    pathology_agent: seismic_unconfined
+    summary: "Wall: fissure in a confined wall, or in a wall that carries no load"
+    if: {visual_symptom: [fissure], q_element: [wall_load_bearing, wall_divisory]}
+    if_any:
+      - {confinement: [complete]}
+      - {q_element: [wall_divisory]}
+    level: 1
+    actions: [monitor_document, repair_finish_after_cause_fixed]
+    rationale: "Fine marks in the finish of a confined wall, or of a wall that carries no load, are monitored and repaired as finishes."
+    origin: "v0.1 row 11"
+    basis: {sources: [driscoll_1995]}
+  - id: SU-02
+    pathology_agent: seismic_unconfined
+    summary: "Load-bearing wall without a complete confining frame: fissure"
+    if: {visual_symptom: [fissure], q_element: [wall_load_bearing], confinement: [incomplete]}
+    level: 2
+    actions: [maestro_nonstructural, monitor_document]
+    rationale: "In a load-bearing wall without a complete frame, a maestro de obra checks whether the mark really is only in the finish."
+    origin: "new in v0.2; v0.1 row 14 put every visible mark in this wall type at Yellow, and only fissures move down"
+    basis: {sources: [yekrangnia_2023]}
+  - id: SU-03
+    pathology_agent: seismic_unconfined
+    summary: "Wall: crack under 1.0 mm in a confined wall or a wall that carries no load"
+    if: {visual_symptom: [crack], q_element: [wall_load_bearing, wall_divisory], width_band: [B1, B2]}
+    if_any:
+      - {confinement: [complete]}
+      - {q_element: [wall_divisory]}
+    level: 2
+    actions: [maestro_nonstructural, monitor_document]
+    rationale: "A crack, unlike a fissure, is more than a finish defect even when it is narrow. A maestro de obra looks at it and it is monitored."
+    origin: "v0.1 row 11, refined by the fissure and crack distinction"
+    basis: {sources: [driscoll_1995]}
+  - id: SU-04
+    pathology_agent: seismic_unconfined
+    summary: "Confined load-bearing wall: crack of 1.0 to under 3.0 mm"
+    if: {visual_symptom: [crack], q_element: [wall_load_bearing], confinement: [complete], width_band: [B3]}
+    level: 3
+    actions: [engineer_inspection, engineer_confinement_evaluation]
+    rationale: "A diagonal or stair-step crack of this width in a confined panel needs an engineer. Repair may include a wire mesh and mortar overlay under design."
+    origin: "v0.1 row 12"
+    basis: {sources: [tipacti_rivas_2025]}
+  - id: SU-05
+    pathology_agent: seismic_unconfined
+    summary: "Confined load-bearing wall: crack of 3.0 mm or more"
+    if: {visual_symptom: [crack], q_element: [wall_load_bearing], confinement: [complete], width_band: [B4]}
+    level: 4
+    actions: [evacuate_and_call, shoring_qualified_only, engineer_decides]
+    rationale: "A crack this wide in a confined panel is treated as a loss of capacity."
+    origin: "v0.1 row 13"
+    basis: {sources: []}
+  - id: SU-06
+    pathology_agent: seismic_unconfined
+    summary: "Wall that carries no load: crack of 1.0 mm or more"
+    if: {visual_symptom: [crack], q_element: [wall_divisory], width_band: [B3, B4]}
+    level: 3
+    actions: [engineer_inspection]
+    rationale: "A wide crack in a partition suggests that the structure around it has moved."
+    origin: "new in v0.2"
+    basis: {sources: []}
+  - id: SU-07
+    pathology_agent: seismic_unconfined
+    summary: "Load-bearing wall without a complete confining frame: any crack"
+    if: {visual_symptom: [crack], q_element: [wall_load_bearing], confinement: [incomplete]}
+    level: 3
+    actions: [engineer_inspection, engineer_confinement_evaluation]
+    rationale: "Masonry without a complete confining frame is more vulnerable to earthquakes, so any crack in a load-bearing wall needs an engineer."
+    origin: "v0.1 row 14"
+    basis: {sources: [yekrangnia_2023, archbold_2025]}
+  - id: SU-08
+    pathology_agent: seismic_unconfined
+    summary: "Load-bearing wall without a complete confining frame: crack of 3.0 mm or more"
+    if: {visual_symptom: [crack], q_element: [wall_load_bearing], confinement: [incomplete], width_band: [B4]}
+    level: 4
+    actions: [evacuate_and_call, shoring_qualified_only, engineer_decides]
+    rationale: "A crack this wide in a wall with no complete frame is treated as a loss of capacity."
+    origin: "v0.1 rows 13 and 15"
+    basis: {sources: []}
+  - id: SU-09
+    pathology_agent: seismic_unconfined
+    summary: "Load-bearing wall without a complete frame: crack of 1.0 to under 3.0 mm at a wall junction, or with movement"
+    if: {visual_symptom: [crack], q_element: [wall_load_bearing], confinement: [incomplete], width_band: [B3]}
+    if_any:
+      - {q_pattern: [at_wall_junction]}
+      - {q_wall_movement: [seen]}
+    level: 4
+    actions: [evacuate_and_call, shoring_qualified_only, engineer_decides]
+    rationale: "Cracks where walls meet, separation between walls or bulging, in a wall with no complete frame, point to out-of-plane failure."
+    origin: "v0.1 row 15"
+    basis: {sources: []}
+  - id: SU-10
+    pathology_agent: seismic_unconfined
+    summary: "Column: horizontal or diagonal crack, or crack at the beam-column joint"
+    if: {visual_symptom: [fissure, crack], q_element: [column], q_pattern: [horizontal, diagonal, at_beam_column_joint]}
+    level: 3
+    actions: [engineer_inspection]
+    rationale: "These patterns in a column may be earthquake damage, and capacity has to be assessed before any repair."
+    origin: "v0.1 row 3"
+    basis: {sources: [aci_364_1r_19]}
+  - id: SU-11
+    pathology_agent: seismic_unconfined
+    summary: "Column: the same patterns at 1.0 mm or wider"
+    if: {visual_symptom: [fissure, crack], q_element: [column], q_pattern: [horizontal, diagonal, at_beam_column_joint], width_band: [B3, B4]}
+    level: 4
+    actions: [evacuate_and_call, shoring_qualified_only, engineer_decides]
+    rationale: "A wide crack of this kind in a column is treated as a loss of capacity."
+    origin: "v0.1 row 3"
+    basis: {sources: [aci_364_1r_19]}
+  - id: SU-12
+    pathology_agent: seismic_unconfined
+    summary: "Beam: crack at the beam-column joint"
+    if: {visual_symptom: [fissure, crack], q_element: [beam], q_pattern: [at_beam_column_joint]}
+    level: 3
+    actions: [engineer_inspection]
+    rationale: "Cracking at a beam-column joint may be earthquake damage, as it is in a column."
+    origin: "v0.1 row 3, extended to beams"
+    basis: {sources: [aci_364_1r_19]}
+  - id: SU-13
+    pathology_agent: seismic_unconfined
+    summary: "Timber-and-nails structure: any symptom"
+    if: {q_element: [timber_structure]}
+    level: 3
+    actions: [engineer_inspection, limited_coverage_notice]
+    rationale: "VICORE has little evidence on houses of timber and nails, so any visible symptom takes the cautious side until field data exist."
+    origin: "new in v0.2"
+    basis: {sources: []}
+
+  # chemical_coastal
+  - id: CC-01
+    pathology_agent: chemical_coastal
+    summary: "Column, beam or slab: exposed bars that look thinner or flake"
+    if: {visual_symptom: [rust_spalling], q_element: [column, beam, slab], q_rebar: [visible_thin_or_flaking]}
+    level: 4
+    actions: [evacuate_and_call, shoring_qualified_only, engineer_decides]
+    rationale: "Exposed, corroded bars with visible section loss in a structural member are a loss of capacity."
+    origin: "v0.1 rows 4 and 10"
+    basis: {sources: [aci_222r_19]}
+  - id: CC-02
+    pathology_agent: chemical_coastal
+    summary: "Column, beam or slab: rust stains, chipped cover or bars with surface rust"
+    if: {visual_symptom: [rust_spalling], q_element: [column, beam, slab], q_rebar: [stains_only, visible_surface_rust]}
+    level: 3
+    actions: [engineer_inspection, engineer_corrosion_evaluation]
+    rationale: "Rust stains and chipped cover on concrete members call for an assessment of cover depth and corrosion, whether the site is coastal or inland."
+    origin: "v0.1 rows 2 and 16"
+    basis: {sources: [aci_222r_19, aci_546_23]}
+  - id: CC-03
+    pathology_agent: chemical_coastal
+    summary: "Fissure or crack that follows a steel bar"
+    if: {visual_symptom: [fissure, crack], q_pattern: [along_bar]}
+    level: 3
+    actions: [engineer_inspection, engineer_corrosion_evaluation]
+    rationale: "A mark that follows a bar suggests corrosion. Surface crack width is not a reliable guide to corrosion, so the mark is judged by its pattern."
+    origin: "v0.1 rows 2 and 16, and section 3 rule 4"
+    basis: {sources: [aci_222r_19, ascc_2011]}
+  - id: CC-04
+    pathology_agent: chemical_coastal
+    summary: "Wall: rust stains or chipped cover in coastal exposure"
+    if: {visual_symptom: [rust_spalling], q_element: [wall_load_bearing, wall_divisory], q_coast: [coastal]}
+    level: 3
+    actions: [engineer_inspection, engineer_corrosion_evaluation]
+    rationale: "Chlorides make corrosion signs more serious near the sea; ACI 224R-01 sets its tightest guide value for crack width at seawater spray."
+    origin: "v0.1 section 3 rule 6"
+    basis: {sources: [aci_224r_01]}
+  - id: CC-05
+    pathology_agent: chemical_coastal
+    summary: "Wall: rust stains or chipped cover inland"
+    if: {visual_symptom: [rust_spalling], q_element: [wall_load_bearing, wall_divisory], q_coast: [inland]}
+    level: 2
+    actions: [maestro_nonstructural, monitor_document]
+    rationale: "Rust stains on a wall have many possible sources. A maestro de obra traces the source and watches for spread."
+    origin: "new in v0.2"
+    basis: {sources: []}
+  - id: CC-06
+    pathology_agent: chemical_coastal
+    summary: "Damp or salt deposits in coastal exposure, no material loss"
+    if: {visual_symptom: [damp_salt], q_coast: [coastal], q_soil_behind: [none, not_applicable], q_material_loss: [none_seen, not_applicable]}
+    level: 2
+    actions: [maestro_nonstructural, stop_water_source]
+    rationale: "Salts near the sea can hide corrosion. A maestro de obra finds the water source and checks for corrosion signs."
+    origin: "v0.1 row 18, coastal case"
+    basis: {sources: [delgado_2016]}
+  - id: CC-07
+    pathology_agent: chemical_coastal
+    summary: "Wall: damp or salt deposits with crumbling bricks, blocks or mortar"
+    if: {visual_symptom: [damp_salt], q_material_loss: [seen]}
+    level: 3
+    actions: [engineer_inspection, stop_water_source]
+    rationale: "Crumbling units or mortar mean the wall is losing section to salts or water."
+    origin: "v0.1 row 17"
+    basis: {sources: [delgado_2016]}
+  - id: CC-08
+    pathology_agent: chemical_coastal
+    summary: "Wall: exposed bars that look thinner or flake"
+    if: {visual_symptom: [rust_spalling], q_element: [wall_load_bearing, wall_divisory], q_rebar: [visible_thin_or_flaking]}
+    level: 3
+    actions: [engineer_inspection, engineer_corrosion_evaluation]
+    rationale: "Bars with visible section loss inside a wall, usually in a confining column or beam, call for an engineer even inland."
+    origin: "new in v0.2, from v0.1 row 4"
+    basis: {sources: [aci_222r_19]}
+
+  # hydraulic_climatic
+  - id: HC-01
+    pathology_agent: hydraulic_climatic
+    summary: "Damp from a downspout, roof edge or direct rain, no material loss"
+    if: {visual_symptom: [damp_salt], q_water_source: [downspout_or_roof_edge, rain_on_wall], q_soil_behind: [none, not_applicable], q_material_loss: [none_seen, not_applicable]}
+    level: 1
+    actions: [stop_water_source, repair_finish_after_cause_fixed, monitor_document]
+    rationale: "Damp from a downspout or direct rain, with no loss of material, is a maintenance task."
+    origin: "v0.1 row 18"
+    basis: {sources: [aci_228_4_23]}
+  - id: HC-02
+    pathology_agent: hydraulic_climatic
+    summary: "Damp near a water tank or a pipe, no material loss"
+    if: {visual_symptom: [damp_salt], q_water_source: [tank_or_pipe], q_soil_behind: [none, not_applicable], q_material_loss: [none_seen, not_applicable]}
+    level: 2
+    actions: [maestro_nonstructural, stop_water_source]
+    rationale: "A leak from a tank or a pipe can soak a wall or slab for a long time, so a maestro de obra, with a plumber if needed, traces and repairs it."
+    origin: "new in v0.2"
+    basis: {sources: []}
+  - id: HC-03
+    pathology_agent: hydraulic_climatic
+    summary: "Damp band at the base of the wall, no material loss"
+    if: {visual_symptom: [damp_salt], q_damp_pattern: [base_band], q_soil_behind: [none, not_applicable], q_material_loss: [none_seen, not_applicable]}
+    level: 2
+    actions: [maestro_nonstructural, stop_water_source]
+    rationale: "A band at the base of a wall points to moisture from the ground, treated with drainage and finishes."
+    origin: "v0.1 row 17"
+    basis: {sources: [delgado_2016]}
+  - id: HC-04
+    pathology_agent: hydraulic_climatic
+    summary: "Damp with no source found, or wet ground, no material loss"
+    if: {visual_symptom: [damp_salt], q_water_source: [none_found, ground_moisture], q_soil_behind: [none, not_applicable], q_material_loss: [none_seen, not_applicable]}
+    level: 2
+    actions: [maestro_nonstructural, stop_water_source, monitor_document]
+    rationale: "A stain with no visible source needs someone to trace it. If it returns after the fix, it moves to an engineer."
+    origin: "new in v0.2"
+    basis: {sources: []}
+
+advisories:
+  - id: ADV-01
+    summary: "Load-bearing wall without a complete confining frame"
+    if: {q_element: [wall_load_bearing], confinement: [incomplete]}
+    text_en: "Even without damage, ask an engineer to evaluate the confinement of this house once."
+    text_es: "Aunque no haya daños, pida a un ingeniero que evalúe una vez el confinamiento de esta casa."
+    note: "Does not change the level. Whether unconfined masonry in high seismic zones should default to Level 3 even without damage is open question 3 for the reviewers."
+
+design_notes:
+  - id: DN-01
+    topic: railway_or_traffic_vibration
+    text: "No rule reads vibration. Railway-induced ground vibration is generally far too low to cause structural or cosmetic damage, so cracks near tracks are diagnosed by their own pattern and width."
+    basis: {sources: [thompson_2019]}
+
+combination:
+  final_level: highest_matching_rule
+  agents: all_matching_agents_ordered_by_level
+  actions: union_ordered_by_level_then_rule
+  no_rule_matched:
+    level: 3
+    actions: [engineer_inspection, limited_coverage_notice]
+    flag: coverage_gap
+
+actions:
+  monitor_document:
+    en: "Photograph it next to the scale card and note the date. Repeat the photo after {recheck_days} days and compare the widths."
+    es: "Tómele una foto junto a la tarjeta de escala y anote la fecha. Repita la foto a los {recheck_days} días y compare los anchos."
+    en_if_interval_unset: "Photograph it next to the scale card and note the date. Repeat the photo regularly and compare the widths; the exact interval is still under review."
+    es_if_interval_unset: "Tómele una foto junto a la tarjeta de escala y anote la fecha. Repita la foto con regularidad y compare los anchos; el intervalo exacto aún está en revisión."
+  repair_finish_after_cause_fixed:
+    en: "Once the cause is under control and the mark has not changed between photos, fill and repaint the finish. Do not seal a mark that is still growing."
+    es: "Cuando la causa esté controlada y la marca no haya cambiado entre fotos, resane y repinte el acabado. No selle una marca que sigue creciendo."
+  stop_water_source:
+    en: "Find and stop the water source (a blocked or broken downspout, a leaking pipe or tank, water ponding against the wall), improve drainage and ventilation, and let the wall dry before refinishing."
+    es: "Busque y detenga el origen del agua (bajante tapada o rota, tubería o tanque con fuga, agua empozada contra el muro), mejore el drenaje y la ventilación, y deje secar el muro antes de volver a acabarlo."
+  maestro_nonstructural:
+    en: "A maestro de obra can take care of non-structural work: finishes, sealing and drainage. If he finds crumbling material, a growing crack or rust, he stops and calls an engineer."
+    es: "Un maestro de obra puede encargarse del trabajo no estructural: acabados, sellado y drenaje. Si encuentra material que se desmorona, una grieta que crece u óxido, para y llama a un ingeniero."
+  engineer_inspection:
+    en: "A structural engineer must inspect before any repair or strengthening. Meanwhile, do not add loads to the area."
+    es: "Un ingeniero estructural debe inspeccionar antes de cualquier reparación o refuerzo. Mientras tanto, no agregue cargas en la zona."
+  engineer_corrosion_evaluation:
+    en: "Ask the engineer to assess cover depth and the extent of corrosion. Repair usually means removing damaged concrete, cleaning and protecting the steel, and patching with a repair mortar specified by performance class."
+    es: "Pida al ingeniero que evalúe el recubrimiento y la extensión de la corrosión. La reparación suele implicar retirar el concreto dañado, limpiar y proteger el acero y resanar con un mortero de reparación especificado por clase de desempeño."
+  engineer_retaining_check:
+    en: "Ask the engineer to check this wall as a retaining wall: lateral load, drainage, and whether a designed solution is needed. Meanwhile, do not pile material against it, do not let water collect behind it, and keep people and belongings away from its base."
+    es: "Pida al ingeniero que revise este muro como muro de contención: empuje lateral, drenaje y si hace falta una solución diseñada. Mientras tanto, no apile material contra el muro, no deje que se empoce agua detrás y mantenga personas y pertenencias lejos de su base."
+  engineer_confinement_evaluation:
+    en: "Ask the engineer to evaluate the confinement (columns and tie-beams) and, if needed, to design a strengthening. A maestro de obra carries it out under the engineer's design and supervision."
+    es: "Pida al ingeniero que evalúe el confinamiento (columnetas y vigas de amarre) y, si hace falta, diseñe un refuerzo. El maestro de obra lo ejecuta bajo el diseño y la supervisión del ingeniero."
+  evacuate_and_call:
+    en: "Leave the house now and keep others away. Call the municipal risk-management office, the fire brigade or Civil Defence. Do not go back in for belongings."
+    es: "Salga de la casa ahora y mantenga alejadas a las demás personas. Llame a la oficina municipal de gestión del riesgo, a los bomberos o a la Defensa Civil. No regrese por sus pertenencias."
+  shoring_qualified_only:
+    en: "Temporary shoring or bracing is done only by qualified personnel under an engineer. Do not improvise props."
+    es: "El apuntalamiento o arriostramiento temporal lo hace solo personal calificado bajo la dirección de un ingeniero. No improvise puntales."
+  engineer_decides:
+    en: "A licensed structural engineer decides between strengthening and demolition. VICORE never recommends demolition."
+    es: "Un ingeniero estructural con matrícula decide entre reforzar o demoler. VICORE nunca recomienda demoler."
+  limited_coverage_notice:
+    en: "VICORE has little evidence for this case yet, so the result is deliberately cautious."
+    es: "VICORE tiene poca evidencia para este caso, por eso el resultado es deliberadamente prudente."
